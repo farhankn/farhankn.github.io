@@ -293,7 +293,7 @@ $cool: #7fd08a;
   .when { font-size: .95rem; line-height: 1.8; }
   p.when { color: $muted; }
 }
-article.cv-row { margin-bottom: 0; padding: 1rem; margin-left: -1rem; margin-right: -1rem; border-radius: 6px; outline: 0; &:target { background: #f2f7f5; } }
+article.cv-row { margin-bottom: 0; padding: 1rem 15px; margin-left: -15px; margin-right: -15px; border-radius: 6px; outline: 0; &:target { background: #f2f7f5; } }
 .cv-row[hidden] { display: none; }
 .cv-time { margin-bottom: 2rem; font-size: .95rem; line-height: 1.3;
   a, .years { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; padding: .3rem 0; color: $ink; }
