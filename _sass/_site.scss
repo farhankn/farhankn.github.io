@@ -14,8 +14,8 @@ $serif: Merriweather, Georgia, serif;
 @font-face { font-family: Merriweather; font-style: italic; src: url(../fonts/merriweather-latin-400-italic.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Merriweather; font-weight: 700; src: url(../fonts/merriweather-latin-700-normal.woff2) format("woff2"); font-display: swap; }
 
-html { scroll-padding-top: 80px; }
-body { color: $ink; }
+html { scroll-padding-top: 80px; overflow-x: clip; }
+body { color: $ink; overflow-x: clip; }
 a { color: $green; }
 a:hover { color: $forest; text-decoration: underline; }
 [hidden] { display: none !important; }
@@ -152,7 +152,7 @@ ul.tags { margin: 2rem 0; li { margin: 0 .3rem .6rem 0; } li a { color: $ink; } 
 // Code
 code { font-family: $mono; color: $plum; }
 .article-post :not(pre) > code { background: #f3f5f4; padding: .15em .35em; border-radius: 3px; font-size: .88em; }
-pre { border: 0; padding: 1.1rem 1.25rem; margin: 0 0 1.7rem; background: #12231d; color: #e3ece8; font-family: $mono; font-size: .875rem; }
+pre { border: 0; padding: 1.1rem 1.25rem; margin: 0 0 1.7rem; background: #12231d; color: #e3ece8; font-family: $mono; font-size: .875rem; overflow-x: auto; }
 pre code { color: inherit; }
 div.highlighter-rouge { position: relative; }
 .copy-code { position: absolute; top: .5rem; right: .5rem; border: 1px solid #4b6359; border-radius: 3px; background: #12231d; color: #e3ece8; font: .8rem/1.6 sans-serif; padding: 0 .6rem; }
