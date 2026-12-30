@@ -40,7 +40,9 @@ Progress is stored in the reader's browser under the question's heading, so rewo
 
 ## Disclosed reports
 
-`/reports/` is an index of [bugbounty-disclosed-reports](https://github.com/bugbountywithmarco/bugbounty-disclosed-reports) by [@bugbountywithmarco](https://github.com/bugbountywithmarco). Only facts about each report are stored here (title, programme, severity, researcher and dates). Every entry links to the original on HackerOne. Vulnerability types are worked out from the title.
+`/reports/` is an index of [bugbounty-disclosed-reports](https://github.com/bugbountywithmarco/bugbounty-disclosed-reports) by [@bugbountywithmarco](https://github.com/bugbountywithmarco). `assets/data/reports.json` is the index and `assets/data/reports/` holds the text, which `/reports/read/?id=...` shows as Markdown. The text belongs to the researcher named on it. Keys and tokens that look real are masked.
+
+The reports contain working attack payloads, so the reader shows HTML as text, never loads remote images, and has a Content Security Policy (`csp` in its front matter). Keep all three if you change it. `assets/js/markdown-it.min.js` is [markdown-it](https://github.com/markdown-it/markdown-it) (MIT). Vulnerability types are worked out from the title.
 
 To refresh it when the source repository changes, run these and commit the result:
 

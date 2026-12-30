@@ -8,7 +8,7 @@
   var count = document.getElementById("report-count");
   var more = document.getElementById("report-more");
   var clear = document.getElementById("report-clear");
-  var names = ["q", "severity", "type", "team", "year", "sort"];
+  var names = ["q", "severity", "type", "team", "year", "text", "sort"];
   var reports = [], matches = [], shown = 0;
 
   function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -41,7 +41,7 @@
         id: r[0], title: r[1], severity: severityKey(data.severities[r[2]]), rank: r[2],
         type: data.types[r[3]], team: team, reporter: r[5], disclosed: r[7],
         year: r[7].slice(0, 4),
-        text: [r[0], r[1], team, r[5]].join(" ").toLowerCase()
+        full: r[8], words: [r[0], r[1], team, r[5]].join(" ").toLowerCase()
       };
     });
     fill("severity", data.severities.map(severityKey), function (s) { return severityName(s === "unrated" ? "" : s); });
@@ -66,8 +66,8 @@
     var words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
     matches = reports.filter(function (r) {
       return (!f.severity || r.severity === f.severity) && (!f.type || r.type === f.type) &&
-        (!f.team || r.team === f.team) && (!f.year || r.year === f.year) &&
-        words.every(function (w) { return r.text.includes(w); });
+        (!f.team || r.team === f.team) && (!f.year || r.year === f.year) && (!f.text || r.full) &&
+        words.every(function (w) { return r.words.includes(w); });
     });
     if (f.sort === "oldest") matches.reverse();
     else if (sorts[f.sort]) matches.sort(sorts[f.sort]);
@@ -88,7 +88,7 @@
       var main = document.createElement("div");
       var h = document.createElement("h2");
       var a = el("a", r.title);
-      a.href = "https://hackerone.com/reports/" + r.id;
+      a.href = form.dataset.read + "?id=" + r.id;
       h.appendChild(a);
       main.appendChild(h);
       var facts = document.createElement("ul");
@@ -103,6 +103,7 @@
       time.dateTime = r.disclosed;
       date.appendChild(time);
       facts.appendChild(date);
+      if (!r.full) facts.appendChild(el("li", "No text published"));
       main.appendChild(facts);
       li.appendChild(main);
       part.appendChild(li);
@@ -131,7 +132,9 @@
 
   var timer;
   function changed() { clearTimeout(timer); writeUrl(); apply(); }
-  form.addEventListener("change", changed);
+  // Typing is handled by "input". Its "change" fires as the reader clicks a
+  // result, and rebuilding the list then would swallow the click.
+  form.addEventListener("change", function (e) { if (e.target.name !== "q") changed(); });
   form.elements.q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(changed, 150); });
   form.addEventListener("submit", function (e) { e.preventDefault(); changed(); });
   clear.addEventListener("click", function () {
