@@ -1,0 +1,37 @@
+# The gallery at /bookmarks/. Add an entry under any group:
+#   - { id: short-name, name: Site name, url: "https://…", text: "One short sentence." }
+# For a preview picture, save an 800 by 500 WebP as assets/images/bookmarks/<id>.webp
+# and add `image: true`. Without one the card shows the name. Readers' saved
+# bookmarks are stored under the id, so do not change it later.
+- group: Networks and the web
+  items:
+    - { id: protocol-explorer, name: "Protocol Explorer", url: "https://protocol-explorer-alpha.vercel.app", text: "39 protocols shown packet by packet, from HTTP and DNS to Wi-Fi and WireGuard, with the bytes decoded.", image: true }
+    - { id: netvis, name: "NetVis", url: "https://net.studyvis.com/guide", text: "A map to 386 step-by-step animations on networking, web security, penetration testing and blue team work.", image: true }
+    - { id: how-the-web-works, name: "How The Web Works", url: "https://youturkeytech.org/en/web", text: "11 step-by-step lessons on what happens between typing an address and seeing the page.", image: true }
+    - { id: knogra-internet-web, name: "Knogra Internet & Web", url: "https://knogra.io/library/internet/", text: "One large concept map that links routing, DNS, TCP, HTTP, browsers, caching and CDNs.", image: true }
+    - { id: web-literacy-how-it-works, name: "Web Literacy: How It Works", url: "https://web-literacy.org/how-it-works", text: "Short animated diagrams of DNS lookups, page loads and packets, in plain language.", image: true }
+    - { id: sdev-networking, name: "sdev Networking", url: "https://www.sdev.in/learn/networking", text: "Live maps of more than 40 protocols that you can pause, inspect and quiz yourself on.", image: true }
+    - { id: dsaverse-computer-networks, name: "DSAverse Computer Networks", url: "https://dsa-verse.vercel.app/computer-networks", text: "Visualizers for encapsulation, the TCP handshake, sliding windows, congestion control and routing.", image: true }
+    - { id: protocol-explorer-by-nextgentools, name: "Protocol Explorer by NextGenTools", url: "https://nextgentools.me/protocol-explorer/", text: "A tool directory's page about Protocol Explorer, with a summary of what it covers." }
+    - { id: algoviz-networking, name: "AlgoViz Networking", url: "https://algoviz.akgstudios.net/networking", text: "Beginner lessons that follow a message from your phone to a server and back.", image: true }
+    - { id: interviewcafe-computer-networks, name: "InterviewCafe Computer Networks", url: "https://www.interviewcafe.io/courses/interactive-computer-networks", text: "An interactive computer networks course aimed at technical interviews." }
+    - { id: studyfi-networks-internet, name: "StudyFi Networks & Internet", url: "https://studyfi.com/lab/en/network/", text: "A 3D simulation of how a packet finds its way through DNS, TCP/IP and routers." }
+    - { id: network-explorer, name: "Network Explorer", url: "https://netwaypoint.com/network-explorer/", text: "30 animated network conversations, including DHCP, NAT, VLANs and HTTPS, with devices to inspect.", image: true }
+- group: Security
+  items:
+    - { id: security-explorer, name: "Security Explorer", url: "https://securityexplorer.org/", text: "92 step-by-step walkthroughs of real attacks and protocols, and how to defend against them.", image: true }
+    - { id: how-https-works, name: "How HTTPS Works", url: "https://howhttps.works", text: "A comic that explains why HTTPS matters, how keys are exchanged and what certificates do." }
+    - { id: illustrated-tls-1-3, name: "Illustrated TLS 1.3", url: "https://tls13.xargs.org", text: "Every byte of a real TLS 1.3 connection, explained and reproduced.", image: true }
+    - { id: portswigger-web-security-academy, name: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security", text: "Free web security training with interactive labs, from the makers of Burp Suite.", image: true }
+- group: Algorithms and data structures
+  items:
+    - { id: algorithms-live, name: "algorithms.live", url: "https://algorithms.live/", text: "317 lessons on algorithms, system design, databases and machine learning that you can pause and rewind.", image: true }
+    - { id: visualgo, name: "VisuAlgo", url: "https://visualgo.net", text: "Animated data structures and algorithms, built at the National University of Singapore.", image: true }
+    - { id: algorithm-visualizer, name: "Algorithm Visualizer", url: "https://algorithm-visualizer.org", text: "Runs algorithm code and draws what it does, step by step. You can edit the code.", image: true }
+    - { id: red-blob-games, name: "Red Blob Games", url: "https://www.redblobgames.com", text: "Interactive explanations of pathfinding, hexagonal grids and map generation, with examples from games.", image: true }
+    - { id: usfca-data-structure-visualizations, name: "USFCA Data Structure Visualizations", url: "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html", text: "David Galles's classic animations of trees, heaps, hash tables, sorting and graphs.", image: true }
+- group: Systems and coding
+  items:
+    - { id: os-visualized, name: "OS Visualized", url: "https://os-visualized.vercel.app/#/what-is-an-os/1", text: "55 animated lessons on processes, scheduling, memory, file systems and virtualization.", image: true }
+    - { id: learn-git-branching, name: "Learn Git Branching", url: "https://learngitbranching.js.org", text: "Learn Git by typing commands and watching the commit tree change, one level at a time.", image: true }
+    - { id: python-tutor, name: "Python Tutor", url: "https://pythontutor.com", text: "Steps through Python, Java, C, C++ or JavaScript code and draws the variables, objects and stack.", image: true }

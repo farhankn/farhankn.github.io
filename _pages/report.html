@@ -1,0 +1,23 @@
+---
+layout: default
+title: Disclosed report
+description: Read a publicly disclosed bug bounty report.
+permalink: /reports/read/
+sitemap: false
+csp: "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'"
+---
+<article class="report" id="report" data-src="{{ '/assets/data/reports/' | relative_url }}">
+    <p><a id="report-back" href="{{ '/reports/' | relative_url }}">All disclosed reports</a></p>
+    <div class="mainheading">
+        <h1 class="posttitle" id="report-title">Loading report</h1>
+        <ul class="entry-facts" id="report-facts"></ul>
+    </div>
+    <div class="article-post" id="report-body"></div>
+    <div class="credit" id="report-credit" hidden>
+        <p>Written by <strong id="report-author"></strong> and disclosed on HackerOne (<a id="report-original" rel="noopener noreferrer">original report</a>). Collected by <a href="https://github.com/bugbountywithmarco/bugbounty-disclosed-reports">Marco (@bugbountywithmarco)</a>.</p>
+        <p>Links in the report are the researcher's own and may be broken or unsafe.</p>
+    </div>
+</article>
+<noscript><p>This page needs JavaScript. You can read the reports in <a href="https://github.com/bugbountywithmarco/bugbounty-disclosed-reports">the source repository</a>.</p></noscript>
+<script defer src="{{ '/assets/js/markdown-it.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/report.js' | relative_url }}"></script>

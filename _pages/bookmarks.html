@@ -1,0 +1,32 @@
+---
+layout: page
+title: Bookmarks
+description: A gallery of interactive sites that show how networks, web security, algorithms and operating systems work.
+lead: Interactive sites that show how things work, rather than only telling you. Save the ones you want to come back to.
+permalink: /bookmarks/
+---
+<div data-filter id="bookmarks">
+    <div class="filter-bar" hidden>
+        <div class="filter-buttons" role="group" aria-label="Topic">
+            <button type="button" data-group="" aria-pressed="true">All</button>
+            {% for set in site.data.bookmarks %}<button type="button" data-group="{{ set.group | slugify }}" aria-pressed="false">{{ set.group }}</button>
+            {% endfor %}<button type="button" data-group="saved" aria-pressed="false">Saved <span id="saved-count"></span></button>
+        </div>
+        <input class="form-control" type="search" placeholder="Filter bookmarks" aria-label="Filter bookmarks">
+    </div>
+    <ul class="gallery">
+        {% for set in site.data.bookmarks %}{% assign group = set.group | slugify %}{% for b in set.items %}
+        <li data-item="{{ group }}" data-id="{{ b.id }}">
+            {% if b.image %}<img src="{{ '/assets/images/bookmarks/' | append: b.id | append: '.webp' | relative_url }}" width="800" height="500" loading="lazy" alt="">{% else %}<span class="shot shot-{{ group }}" aria-hidden="true">{{ b.name }}</span>{% endif %}
+            <div>
+                <h2><a href="{{ b.url }}">{{ b.name }}</a></h2>
+                <p>{{ b.text }}</p>
+                <p class="gallery-foot"><span>{{ set.group }}</span><button type="button" class="save" aria-pressed="false" aria-label="Save {{ b.name }}" hidden>Save</button></p>
+            </div>
+        </li>
+        {% endfor %}{% endfor %}
+    </ul>
+    <p class="empty" data-empty="" hidden>Nothing matches that filter. Try a shorter word or choose All.</p>
+    <p class="empty" data-empty="saved" hidden>You have not saved anything yet. Press Save on a card to keep it here, in this browser.</p>
+</div>
+<script defer src="{{ '/assets/js/bookmarks.js' | relative_url }}"></script>
