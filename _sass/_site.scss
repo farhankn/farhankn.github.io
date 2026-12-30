@@ -219,25 +219,41 @@ $sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 .dg-controls button:disabled { color: #71807a; background: #f3f5f4; }
 .dg-controls .dg-next { background: $forest; border-color: $forest; color: #fff; min-width: 7rem; }
 .dg-text { margin-top: .75rem; font-size: .95rem; summary { color: $green; } p { font-weight: 700; margin: .75rem 0 .25rem; } }
-.dg-actor { fill: $forest; }
-.dg-actor-name { fill: #fff; font-weight: 600; }
-.dg-lane { stroke: #b9c7c1; stroke-dasharray: 3 5; }
-.dg-backing { fill: #fff; }
-.dg-line { stroke: currentColor; stroke-width: 2; fill: none; }
-.dg-head, .dg-packet { fill: currentColor; }
-.dg-step { color: $green; text { fill: currentColor; } rect:not(.dg-backing) { fill: #fff; stroke: currentColor; stroke-width: 1.5; }
-  &.attack { color: $attack; .dg-line { stroke-dasharray: 7 4; } }
-  &.defend { color: $defend; }
-  &.now { text { font-weight: 600; } .dg-line { stroke-width: 3; } }
-  &.past { color: $muted; }
-  &.next { color: #b9c7c1; text { fill: #7d8b85; } } }
-.dg-node { rect { fill: #fff; stroke: #8fa199; stroke-width: 1.5; } text { fill: $ink; font-weight: 600; }
-  &.attack rect { stroke: $attack; stroke-dasharray: 6 4; } &.defend rect { stroke: $defend; }
-  &.now { rect { fill: $green; stroke: $green; } text { fill: #fff; } }
-  &.now.tone-attack rect { fill: $attack; stroke: $attack; }
-  &.now.tone-defend rect { fill: $defend; stroke: $defend; } }
-.dg-zone { fill: #f2f7f5; stroke: $muted; stroke-dasharray: 5 4; }
-.dg-zone-name { fill: $muted; }
+// The drawings: dark panel, tinted boxes, numbered arrows
+$panel: #10191a;
+$pen: #ccd6d2;
+$hot: #ff7a70;
+$cool: #7fd08a;
+.dg-canvas { background: $panel; border-radius: 6px; padding: 1rem .6rem; }
+.dg-canvas text { font-family: $serif; }
+.dg-actor, .dg-node rect { fill: #1a2526; stroke: #3b4b4a; stroke-width: 1.3; }
+.dg-actor-name, .dg-node text { fill: #f1f5f3; font-weight: 700; }
+.dg-actor.attack, .dg-node.attack rect { fill: #3a2022; stroke: $hot; }
+.dg-actor-name.attack, .dg-node.attack text { fill: $hot; }
+.dg-node.defend rect { fill: #1d3225; stroke: $cool; }
+.dg-node.defend text { fill: $cool; }
+.dg-node.now rect { stroke: $pen; stroke-width: 3; }
+.dg-node.now.tone-attack rect { stroke: $hot; }
+.dg-node.now.tone-defend rect { stroke: $cool; }
+.dg-lane { stroke: #46575a; stroke-dasharray: 3 5; }
+.dg-backing { fill: $panel; }
+.dg-line { stroke: currentColor; stroke-width: 1.8; fill: none; }
+.dg-head, .dg-packet, .dg-badge circle { fill: currentColor; }
+.dg-badge text { fill: $panel !important; font-weight: 700; }
+.dg-step { color: $pen; text { fill: currentColor; } rect:not(.dg-backing) { fill: #1a2526; stroke: currentColor; stroke-width: 1.3; }
+  &.attack { color: $hot; .dg-line { stroke-dasharray: 7 4; } rect:not(.dg-backing) { fill: #3a2022; } }
+  &.defend { color: $cool; rect:not(.dg-backing) { fill: #1d3225; } }
+  &.now .dg-line { stroke-width: 3; }
+  &.past { opacity: .75; }
+  &.next { opacity: .55; } }
+.dg-zone { fill: #162021; stroke: #7d8f8a; stroke-dasharray: 5 4; }
+.dg-zone-name { fill: #a9b8b3; }
+.dg { position: relative; }
+.dg-controls { align-items: center; }
+.dg-scrub { flex: 1 1 8rem; min-width: 0; accent-color: $green; }
+.dg-live figcaption { padding-right: 5rem; }
+.dg-grow { position: absolute; top: 1.05rem; right: 1.25rem; border: 0; padding: .1rem 0; background: none; color: $green; font-size: .95rem; text-decoration: underline; }
+.dg-dialog { width: min(1100px, 96vw); max-width: none; max-height: 96vh; padding: 0; border: 0; border-radius: 6px; .dg { margin: 0; } &::backdrop { background: rgba(8, 16, 14, .75); } }
 .explorer { details { border-top: 1px solid $line; } summary { padding: .6rem 0; cursor: pointer; } summary span { color: $muted; margin-left: .4rem; }
   dl { margin: 0 0 .75rem 1.1rem; } }
 .explorer dl, .lab-facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; dt { font-weight: 600; } dd { margin: 0; min-width: 0; } }
@@ -252,6 +268,6 @@ $sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 .lab > .more { margin-bottom: 1rem; }
 .lab-pictures { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; div { flex: 1 1 140px; max-width: 200px; } canvas { display: block; width: 100%; border: 1px solid $line; image-rendering: pixelated; } span { font-size: .95rem; } }
 .lab-keys { columns: 2; margin-top: .5rem; .now { font-weight: 700; color: $green; } }
-@media (max-width: 575px) { .dg { margin-left: -4px; margin-right: -4px; padding: 1rem .75rem; } .explorer dl, .lab-facts { grid-template-columns: 1fr; gap: .1rem; dd { margin-bottom: .5rem; } } .lab-keys { columns: 1; } .explorer summary span { display: block; margin-left: 1.1rem; } }
+@media (max-width: 575px) { .dg-canvas { padding: .75rem .25rem; } .dg { margin-left: -4px; margin-right: -4px; padding: 1rem .75rem; } .explorer dl, .lab-facts { grid-template-columns: 1fr; gap: .1rem; dd { margin-bottom: .5rem; } } .lab-keys { columns: 1; } .explorer summary span { display: block; margin-left: 1.1rem; } }
 @media (max-width: 991px) { .notes-side { max-height: none; } }
 @media print { .notes-bar, .qa-state, .dg-controls, .notes-side { display: none; } }

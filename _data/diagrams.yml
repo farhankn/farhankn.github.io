@@ -10,7 +10,7 @@
 # Networking
 dns:
   title: How a DNS lookup is resolved
-  lanes: [Browser, Resolver, Root, ".com", example.com]
+  lanes: [Browser, Resolver, Root, ".com", Name server]
   views:
     - name: Nothing cached
       steps:
@@ -514,8 +514,8 @@ dga:
   nodes:
     - [bot, 0, 0, Infected host, attack]
     - [algo, 1, 0, Date + seed]
-    - [dead, 2, 0, "kq3xv.example"]
-    - [live, 2, 1, "w8zpt.example", attack]
+    - [dead, 2, 0, "kq3xv.test"]
+    - [live, 2, 1, "w8zpt.test", attack]
     - [c2, 1, 1, Attacker's server, attack]
     - [def, 0, 1, Defender, defend]
   views:
