@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+{% seo %}
+{% feed_meta %}
+<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/righteous-latin-400-normal.woff2' | relative_url }}" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/screen.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</head>
+<body class="layout-{{ page.layout }}">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top mediumnavigation" aria-label="Main">
+    <div class="container">
+        <a class="navbar-brand" href="{{ '/' | relative_url }}">farhankn</a>
+        <button class="navbar-toggler" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="site-menu">
+            <ul class="navbar-nav ml-auto">
+                {% for section in site.data.sections %}
+                {% assign current = false %}
+                {% if page.url == section.url or page.categories contains section.category %}{% assign current = true %}{% endif %}
+                <li class="nav-item{% if current %} active{% endif %}"><a class="nav-link" href="{{ section.url | relative_url }}"{% if page.url == section.url %} aria-current="page"{% endif %}>{{ section.title }}</a></li>
+                {% endfor %}
+                <li class="nav-item{% if page.url == '/about/' %} active{% endif %}"><a class="nav-link" href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+            </ul>
+            <form class="form-inline" action="{{ '/search/' | relative_url }}" role="search">
+                <input class="form-control" type="search" name="q" placeholder="Search" aria-label="Search the site">
+            </form>
+        </div>
+    </div>
+</nav>
+
+<main class="site-content" id="content">
+    <div class="container main-content">
+        {{ content }}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container d-md-flex justify-content-between">
+        <p>© {{ site.time | date: "%Y" }} {{ site.author.name }}. Test only systems you have permission to test.</p>
+        <p>
+            <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+            <a href="https://twitter.com/{{ site.author.twitter }}">Twitter</a>
+            <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+            <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+            <a href="https://github.com/wowthemesnet/mediumish-theme-jekyll">Mediumish theme</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

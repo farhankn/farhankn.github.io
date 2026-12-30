@@ -1,0 +1,18 @@
+# Drives the menu, the home page and post labels. `category` is what a post
+# puts in its front matter to appear in that section.
+- category: tutorials
+  title: Tutorials
+  url: /tutorials/
+  text: Guides to tools and techniques, and a path for learning web security from scratch.
+- category: writeups
+  title: Writeups
+  url: /writeups/
+  text: Hack The Box machines, bug bounty reports and exploit development.
+- category: links
+  title: Links
+  url: /links/
+  text: A searchable directory of labs, references, tools and blogs.
+- category: blog
+  title: Blog
+  url: /blog/
+  text: Notes on infrastructure, setup and everything else.

@@ -1,0 +1,10 @@
+# `writeup_type` values and the filter buttons on /writeups/
+- id: htb
+  title: Hack The Box
+  empty: No Hack The Box machines published yet.
+- id: bugbounty
+  title: Bug bounty
+  empty: No bug bounty reports published yet.
+- id: exploit
+  title: Exploit development
+  empty: No exploit development writeups published yet.

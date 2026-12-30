@@ -1,9 +1,11 @@
 ---
 layout: post
 title:  "Burp Extenders Demystified"
-description: Introduction to my blog
+description: "Write your own Burp Suite extensions in Python, starting from Hello World."
 date:   2020-05-01 13:03:36 +0530
-categories: burpsuite
+categories: tutorials
+tags: [burp suite, python]
+cover: 'class BurpExtender(IBurpExtender):'
 ---
 
 

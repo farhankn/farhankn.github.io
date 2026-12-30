@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+[{% for post in site.posts %}
+{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"kind":{{ post.categories | first | capitalize | jsonify }},"text":{{ post.description | default: "" | jsonify }},"body":{{ post.content | strip_html | normalize_whitespace | append: " " | append: post.tags | jsonify }}},{% endfor %}{% for set in site.data.links %}{% for link in set.items %}
+{"title":{{ link.name | jsonify }},"url":{{ link.url | jsonify }},"kind":{{ set.group | jsonify }},"text":{{ link.text | jsonify }},"body":""},{% endfor %}{% endfor %}
+{"title":"About","url":{{ "/about/" | relative_url | jsonify }},"kind":"Page","text":{{ site.author.bio | jsonify }},"body":""}
+]

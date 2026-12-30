@@ -1,0 +1,27 @@
+---
+layout: page
+title: Tutorials
+description: Web security tutorials and a step-by-step learning path.
+lead: Guides to tools and techniques, and a path for learning web security from scratch.
+permalink: /tutorials/
+---
+<section class="recent-posts">
+    <div class="section-title"><h2><span>Guides</span></h2></div>
+    <div class="row listrecent">
+        {% for post in site.categories.tutorials %}{% include postbox.html %}{% endfor %}
+    </div>
+</section>
+
+<section id="learn-web-security">
+    <div class="section-title"><h2><span>Learn web security</span></h2></div>
+    <p class="section-intro">Take these in order. Each step links to free material you can practise on.</p>
+    <ol class="path">
+        {% for step in site.data.learning_path %}
+        <li>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+            <p class="path-links">{% for link in step.links %}<a href="{{ link.url }}">{{ link.name }}</a> {% endfor %}</p>
+        </li>
+        {% endfor %}
+    </ol>
+</section>

@@ -1,9 +1,13 @@
 ---
 layout: post
 title:  "Buffer Overflow Basics"
-description: Introduction to my blog
+description: "Exploiting a stack buffer overflow in the ASX to MP3 converter, from fuzzing to shellcode."
 date:   2020-08-01 13:03:36 +0530
-categories: bufferoverflow
+categories: writeups
+writeup_type: exploit
+tags: [buffer overflow, windows]
+cover: '!mona jmp -r esp -m MSA2Mfilter03.dll'
+featured: true
 ---
 
 ### Here is one to exploit a buffer overflow vulnerability in the ASX to MP3 application.
@@ -71,11 +75,11 @@ Run Mona to determine files available for use as JMP ESP call. This command allo
 ```
 
 
-![Image](https://raw.githubusercontent.com/farhankn/farhankn.github.io/master/assets/buf1.png)
-![Image](https://raw.githubusercontent.com/farhankn/farhankn.github.io/master/assets/buf2.png)
-![Image](https://raw.githubusercontent.com/farhankn/farhankn.github.io/master/assets/buf3.png)
-![Image](https://raw.githubusercontent.com/farhankn/farhankn.github.io/master/assets/buf4.png)
-![Image](https://raw.githubusercontent.com/farhankn/farhankn.github.io/master/assets/buf5.png)
+![Image](/assets/buf1.png)
+![Image](/assets/buf2.png)
+![Image](/assets/buf3.png)
+![Image](/assets/buf4.png)
+![Image](/assets/buf5.png)
 
 
 ## Final Code with Padding and NOP Buffer

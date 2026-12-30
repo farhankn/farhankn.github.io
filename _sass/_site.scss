@@ -1,0 +1,152 @@
+// Site styles on top of Mediumish (assets/css/screen.css).
+$green: #038252;       // Mediumish hover green: readable as text on white
+$ink: #1f2b27;
+$muted: #5b6863;
+$line: #dfe6e3;
+$forest: #0b3d2e;      // tutorials
+$plum: #46204f;        // writeups
+$navy: #17365c;        // blog
+$mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+$serif: Merriweather, Georgia, serif;
+
+@font-face { font-family: Righteous; src: url(../fonts/righteous-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Merriweather; src: url(../fonts/merriweather-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Merriweather; font-style: italic; src: url(../fonts/merriweather-latin-400-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Merriweather; font-weight: 700; src: url(../fonts/merriweather-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+
+html { scroll-padding-top: 80px; }
+body { color: $ink; }
+a { color: $green; }
+a:hover { color: $forest; text-decoration: underline; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid $green; outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; z-index: 2000; padding: .5rem 1rem; background: #fff; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+// Navigation
+.mediumnavigation {
+  .navbar-brand { font-family: Righteous, sans-serif; font-size: 1.5rem; color: $forest; }
+  .form-control { min-width: 0; width: 180px; }
+}
+.navbar-light .navbar-nav .nav-link { color: $muted; }
+.navbar-light .navbar-nav .nav-link:hover { color: $green; text-decoration: none; }
+.navbar-light .navbar-nav .active > .nav-link { color: $green; font-weight: 600; }
+@media (max-width: 991px) {
+  .mediumnavigation .form-inline { margin: .5rem 0 1rem; }
+  .mediumnavigation .form-control { width: 100%; font-size: 1rem; }
+}
+
+// Headings
+.site-content { margin-top: 0; }
+.mainheading { padding: 1.5rem 0; }
+.mainheading .lead { max-width: 40em; color: $muted; }
+.mainheading h1.sitetitle { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; color: $forest; }
+.home-heading { padding: 3rem 0; }
+.section-title span { border-color: $green; padding-bottom: 14px; }
+section { margin-bottom: 3rem; }
+section.recent-posts { margin-bottom: 1.5rem; }
+.section-intro { color: $muted; }
+
+// Covers: a line of code from the post, coloured by section
+.cover { display: flex; align-items: center; height: 170px; padding: 1.5rem; overflow: hidden; background: $forest; }
+.cover code { font: 1.05rem/1.5 $mono; color: #fff; overflow-wrap: anywhere; }
+.cover-writeups { background: $plum; }
+.cover-blog { background: $navy; }
+.post-card {
+  overflow: hidden;
+  border-color: $line;
+  &:hover { border-color: $green; }
+  .card-body { display: flex; flex-direction: column; }
+  .card-title { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+  .card-title a { color: $ink; }
+  .card-text { color: $muted; }
+  .card-meta { display: flex; justify-content: space-between; margin: auto 0 0; font-size: .875rem; color: $muted; }
+}
+
+// Home: sections
+.explore ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.explore h3 { font-size: 1.25rem; font-weight: 700; }
+.explore p { margin: 0; color: $muted; }
+
+// Learning path
+.path { counter-reset: step; list-style: none; padding: 0; max-width: 44rem; }
+.path li {
+  counter-increment: step; position: relative; padding: 0 0 1.75rem 3.75rem;
+  &::before { content: counter(step); position: absolute; left: 0; top: -.3rem; width: 2.25rem; height: 2.25rem; line-height: 2.25rem; text-align: center; border-radius: 50%; background: $forest; color: #fff; font-weight: 700; }
+  &:not(:last-child)::after { content: ""; position: absolute; left: 1.05rem; top: 2.3rem; bottom: .7rem; width: 2px; background: $line; }
+}
+.path h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .35rem; }
+.path p { margin-bottom: .35rem; color: $muted; }
+.path-links a { margin-right: 1.25rem; text-decoration: underline; }
+
+// Filters
+.filter-bar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-bottom: 2rem; }
+.filter-bar .form-control { width: 240px; max-width: 100%; }
+.filter-buttons { display: flex; flex-wrap: wrap; gap: .5rem; flex: 1 1 30rem; }
+.filter-buttons button { border: 1px solid $line; border-radius: 3px; background: #fff; color: $ink; padding: .4rem .8rem; font-size: .9rem; }
+.filter-buttons button:hover { border-color: $green; }
+.filter-buttons button[aria-pressed=true] { background: $forest; border-color: $forest; color: #fff; }
+.empty { color: $muted; }
+
+// Rows (writeups and search results)
+.entry-list { list-style: none; padding: 0; }
+.entry-list > li {
+  display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid $line;
+  > div { flex: 1 1 24rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: .3rem; }
+  p { margin: 0; color: $muted; max-width: 42rem; }
+}
+.entry-facts { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: 0; margin: 0; font-size: .9rem; color: $muted; }
+.search-form { max-width: 32rem; margin-bottom: 1rem; }
+
+// Links
+.link-group {
+  h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+  ul { list-style: none; padding: 0; display: grid; gap: 1.25rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+  a { font-weight: 600; }
+  p { margin: 0; color: $muted; font-size: .95rem; }
+}
+
+// Posts
+.post-facts { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; color: $muted; }
+.writeup-facts { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding: 1rem 1.25rem; margin-bottom: 2rem; border-left: 4px solid $plum; background: #f7f3f8; }
+.writeup-facts dt { font-size: .85rem; font-weight: 400; color: $muted; }
+.writeup-facts dd { margin: 0; font-weight: 600; }
+.article-post {
+  font-family: $serif; font-size: 1.05rem; max-width: 46rem; overflow-wrap: break-word;
+  a { text-decoration: underline; }
+  img { height: auto; border: 1px solid $line; }
+  h1 { font-size: 1.8rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.25rem; } h4 { font-size: 1.1rem; }
+  h1, h2, h3, h4 { margin: 2.25rem 0 1rem; line-height: 1.3; }
+  > :first-child { margin-top: 0; }
+}
+blockquote { color: $muted; }
+.post-side { position: sticky; top: 90px; padding-top: 2rem; font-size: .95rem; h2 { font-size: 1rem; font-weight: 700; } }
+.toc { margin-bottom: 2rem; }
+.toc ul { list-style: none; padding: 0; }
+.toc-2 ~ .toc-3 { padding-left: 1rem; }
+.toc li { margin-bottom: .45rem; line-height: 1.4; }
+.share-post { a { margin-right: 1rem; } button { border: 0; padding: 0; background: none; color: $green; } }
+.post-nav { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; border-top: 1px solid $line; padding-top: 1.5rem; font-weight: 600; }
+.post-nav small { display: block; color: $muted; }
+.post-nav .next { margin-left: auto; text-align: right; }
+ul.tags { margin: 2rem 0; li { margin: 0 .3rem .6rem 0; } li a { color: $ink; } }
+
+// Code
+code { font-family: $mono; color: $plum; }
+.article-post :not(pre) > code { background: #f3f5f4; padding: .15em .35em; border-radius: 3px; font-size: .88em; }
+pre { border: 0; padding: 1.1rem 1.25rem; margin: 0 0 1.7rem; background: #12231d; color: #e3ece8; font-family: $mono; font-size: .875rem; }
+pre code { color: inherit; }
+div.highlighter-rouge { position: relative; }
+.copy-code { position: absolute; top: .5rem; right: .5rem; border: 1px solid #4b6359; border-radius: 3px; background: #12231d; color: #e3ece8; font: .8rem/1.6 sans-serif; padding: 0 .6rem; }
+.highlight {
+  .c, .c1, .cm, .cs, .cp, .ch { color: #94aaa1; font-style: italic; }
+  .k, .kn, .kd, .kr, .kc, .kt, .nt, .ow { color: #7fe0b8; }
+  .s, .s1, .s2, .sb, .se, .sh, .sr, .sa, .sd { color: #f3cf7a; }
+  .m, .mi, .mf, .mh { color: #f2a7c3; }
+  .nf, .nc, .nb, .na, .nn, .nv { color: #9ccbf5; }
+  .gp { color: #7fe0b8; }
+}
+
+.footer { margin: 3rem 0 0; padding: 1.5rem 0; font-size: .9rem; color: $muted; a { margin-right: 1rem; } }
+@media (max-width: 991px) { .home-heading { padding: 1.5rem 0; } }
