@@ -1,0 +1,36 @@
+---
+layout: page
+title: Disclosed reports
+description: Search, filter and sort thousands of publicly disclosed HackerOne bug bounty reports.
+lead: Learn from real findings. Search, filter and sort thousands of publicly disclosed bug bounty reports.
+permalink: /reports/
+---
+<div class="credit">
+    <p>Built from <a href="https://github.com/bugbountywithmarco/bugbounty-disclosed-reports">Bug Bounty Disclosed Reports</a>, a collection by <a href="https://github.com/bugbountywithmarco">Marco (@bugbountywithmarco)</a>.</p>
+    <p>Each report is the work of the researcher named beside it, and links to the original on HackerOne.</p>
+</div>
+
+<form id="reports" class="report-filters" role="search" data-src="{{ '/assets/data/reports.json' | relative_url }}" hidden>
+    <label class="wide">Search title, programme, researcher or report ID
+        <input class="form-control" type="search" name="q" autocomplete="off">
+    </label>
+    <label>Severity <select class="form-control" name="severity"><option value="">Any</option></select></label>
+    <label>Vulnerability type <select class="form-control" name="type"><option value="">Any</option></select></label>
+    <label>Programme <select class="form-control" name="team"><option value="">Any</option></select></label>
+    <label>Year disclosed <select class="form-control" name="year"><option value="">Any</option></select></label>
+    <label>Sort by
+        <select class="form-control" name="sort">
+            <option value="">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="severity">Most severe first</option>
+            <option value="title">Title, A to Z</option>
+            <option value="team">Programme, A to Z</option>
+        </select>
+    </label>
+</form>
+<p class="report-status"><span id="report-count" role="status">Loading reports</span> <button type="button" class="text-button" id="report-clear" hidden>Clear filters</button></p>
+<ul class="entry-list report-list" id="report-list"></ul>
+<button type="button" class="more" id="report-more" hidden>Show more</button>
+<p class="section-intro mt-4">Vulnerability types are worked out from report titles, so some will be wrong. Search covers the details shown here, not the full report text.</p>
+<noscript><p>This page needs JavaScript. You can browse the reports in <a href="https://github.com/bugbountywithmarco/bugbounty-disclosed-reports">the source repository</a>.</p></noscript>
+<script defer src="{{ '/assets/js/reports.js' | relative_url }}"></script>

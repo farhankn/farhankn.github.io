@@ -25,6 +25,17 @@ Front matter worth knowing:
 
 If a post contains `{{` or `{%` (template injection payloads, for example), wrap that part in `{% raw %}` and `{% endraw %}`, or Jekyll will try to run it.
 
+## Disclosed reports
+
+`/reports/` is an index of [bugbounty-disclosed-reports](https://github.com/bugbountywithmarco/bugbounty-disclosed-reports) by [@bugbountywithmarco](https://github.com/bugbountywithmarco). Only facts about each report are stored here (title, programme, severity, researcher and dates). Every entry links to the original on HackerOne. Vulnerability types are worked out from the title.
+
+To refresh it when the source repository changes, run these and commit the result:
+
+```bash
+git clone --bare --depth 1 https://github.com/bugbountywithmarco/bugbounty-disclosed-reports /tmp/reports.git
+python3 _tools/build_reports.py /tmp/reports.git
+```
+
 ## Run it locally
 
 ```bash

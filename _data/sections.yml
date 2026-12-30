@@ -8,6 +8,10 @@
   title: Writeups
   url: /writeups/
   text: Hack The Box machines, bug bounty reports and exploit development.
+- category: reports
+  title: Reports
+  url: /reports/
+  text: Thousands of disclosed bug bounty reports to search, filter and sort.
 - category: links
   title: Links
   url: /links/

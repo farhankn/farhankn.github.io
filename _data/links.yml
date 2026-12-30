@@ -25,6 +25,7 @@
 - group: Reports and writeups
   items:
     - { name: HackerOne Hacktivity, url: "https://hackerone.com/hacktivity", text: "Publicly disclosed reports." }
+    - { name: Bug Bounty Disclosed Reports, url: "https://github.com/bugbountywithmarco/bugbounty-disclosed-reports", text: "Marco's Markdown archive of disclosed reports, and the source of this site's Reports page." }
     - { name: Pentester Land, url: "https://pentester.land/writeups/", text: "Searchable list of bug bounty writeups." }
     - { name: 0xdf hacks stuff, url: "https://0xdf.gitlab.io/", text: "Detailed Hack The Box walkthroughs." }
     - { name: IppSec search, url: "https://ippsec.rocks/", text: "Search IppSec videos by technique." }

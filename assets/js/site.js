@@ -100,6 +100,8 @@
   function run() {
     var query = field.value.trim();
     var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var reports = document.getElementById("search-reports");
+    reports.search = query ? "?q=" + encodeURIComponent(query) : "";
     list.textContent = "";
     status.textContent = "";
     if (!words.length || !index) return;
