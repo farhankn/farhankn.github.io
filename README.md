@@ -1,6 +1,46 @@
 # farhankn.github.io
 
-Source for <https://farhankn.github.io>: web security tutorials, writeups, a gallery of bookmarks and a blog. Built with Jekyll and the [Mediumish](https://github.com/wowthemesnet/mediumish-theme-jekyll) theme, and hosted on GitHub Pages.
+Source for <https://farhankn.github.io> — a place to learn web security: tutorials, Hack The Box and bug-bounty writeups, interview prep, a searchable index of thousands of disclosed reports, a bookmark gallery and a blog. Built with Jekyll on GitHub Pages, with layouts adapted from the [Mediumish](https://github.com/wowthemesnet/mediumish-theme-jekyll) theme.
+
+## How it's built
+
+- **Jekyll** via the `github-pages` gem, so a local build matches what GitHub Pages produces. Markdown is kramdown with Rouge highlighting; styles are Sass.
+- **Plain JavaScript**, no framework and no build step beyond Jekyll. Each interactive page has its own small script in `assets/js/`.
+- **No third-party requests at runtime.** Fonts are self-hosted and there are no CDNs, trackers or analytics — the site makes no outbound calls.
+- **Accessible and responsive.** Keyboard focus is visible, reduced motion is respected, nothing overflows down to a 375px phone, and the content reads without JavaScript.
+
+## Sections
+
+The top menu, the home page and each post's label all come from `_data/sections.yml`.
+
+| Section | URL | What it is |
+|---------|-----|------------|
+| Tutorials | `/tutorials/` | Guides to tools and techniques, and a learning path |
+| Writeups | `/writeups/` | Hack The Box machines, bug-bounty reports, exploit dev |
+| Reports | `/reports/` | Searchable index of disclosed bug-bounty reports |
+| Interview prep | `/interview/` | Security-engineering questions with answers, diagrams, demos and a drill |
+| Bookmarks | `/bookmarks/` | A gallery of interactive security and algorithm sites |
+| Blog | `/blog/` | Notes on infrastructure, setup and everything else |
+
+## Repository layout
+
+```
+_config.yml      Site configuration
+index.html       Home page
+search.json      Search index, queried by assets/js/site.js
+_pages/          Standalone pages (tutorials, writeups, reports, interview, bookmarks, about, blog, search, 404)
+_posts/          Tutorials, writeups and blog posts — dated Markdown
+_interview/      One Markdown file per interview topic
+_templates/      Starting points for new posts (not published)
+_layouts/        default, page, post, interview
+_includes/       Reusable snippets: toc, diagram, lab, explorer, postbox, ...
+_data/           Site data: sections, bookmarks, profile, diagrams, labs, learning_path, writeup_types
+_tools/          build_reports.py — rebuilds the disclosed-reports index
+assets/
+  css/ js/ fonts/ images/
+  data/reports.json        Index of disclosed reports
+  data/reports/            Report text, split into files and loaded on demand
+```
 
 ## Add content
 
@@ -14,22 +54,23 @@ Source for <https://farhankn.github.io>: web security tutorials, writeups, a gal
 | Interview question | Add a heading to a file in `_interview` |
 | Job, skill or certificate on the About page | Edit `_data/profile.yml` |
 | Learning path step | Edit `_data/learning_path.yml` |
+| Menu item or section | Edit `_data/sections.yml` |
 
 GitHub Pages rebuilds the site when you push. A post dated in the future stays hidden until a build after that date.
 
 Front matter worth knowing:
 
 - `categories` decides the section: `tutorials`, `writeups` or `blog`.
-- `writeup_type` decides the writeup filter: `htb`, `bugbounty` or `exploit`.
+- `writeup_type` decides the writeup filter: `htb`, `bugbounty` or `exploit` (defined in `_data/writeup_types.yml`).
 - `cover` is the line of code on the card. Use `image: /assets/images/name.png` to show a picture instead.
 - `featured: true` puts a post in the two featured slots on the home page.
 - `published: false` hides a post.
 
-If a post contains `{{` or `{%` (template injection payloads, for example), wrap that part in `{% raw %}` and `{% endraw %}`, or Jekyll will try to run it.
+If a post contains `{{` or `{%` (template-injection payloads, for example), wrap that part in `{% raw %}` and `{% endraw %}`, or Jekyll will try to run it.
 
 ## Interview prep
 
-`/interview/` is built from the Markdown files in `_interview`, one for each topic. Under each question, start a paragraph with `**Headline:**`, `**Depth:**` and `**Follow-up trap:**`. The page uses those words to hide and reveal the answer. `level` in the front matter is the heading level of the questions (2 or 3).
+`/interview/` is built from the Markdown files in `_interview`, one per topic. Under each question, start a paragraph with `**Headline:**`, `**Depth:**` and `**Follow-up trap:**`. The page uses those words to label, hide and reveal the answer. A topic opens one question at a time, with the full list beside it; "Whole page" shows them all, and so does a browser without JavaScript. `level` in the front matter is the heading level of the questions (2 or 3).
 
 Progress is stored in the reader's browser under the question's heading, so rewording a heading resets that question.
 
@@ -59,7 +100,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open <http://localhost:4000>.
+Then open <http://localhost:4000>. Use `bundle exec jekyll build` to write the site to `_site/` without serving it.
 
 ## Licence
 
