@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+[{% for post in site.posts %}
+{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"kind":{{ post.categories | first | capitalize | jsonify }},"text":{{ post.description | default: "" | jsonify }},"body":{{ post.content | strip_html | normalize_whitespace | append: " " | append: post.tags | jsonify }}},{% endfor %}{% for topic in site.interview %}{% unless topic.quick %}{% assign tag = "<h" | append: topic.level | append: ' id="' %}{% assign close = "</h" | append: topic.level | append: ">" %}{% assign parts = topic.content | split: tag %}{% for part in parts offset: 1 %}{% assign id = part | split: '"' | first %}{% assign open = id | append: '">' %}{% assign halves = part | split: close %}
+{"title":{{ halves[0] | remove_first: open | strip_html | normalize_whitespace | jsonify }},"url":{{ topic.url | relative_url | append: "#" | append: id | jsonify }},"kind":"Interview prep","text":{{ halves[1] | split: "</p>" | first | strip_html | remove_first: "Headline:" | normalize_whitespace | truncate: 220 | jsonify }},"body":{{ topic.title | jsonify }}},{% endfor %}{% endunless %}{% endfor %}{% for set in site.data.links %}{% for link in set.items %}
+{"title":{{ link.name | jsonify }},"url":{{ link.url | jsonify }},"kind":{{ set.group | jsonify }},"text":{{ link.text | jsonify }},"body":""},{% endfor %}{% endfor %}
+{"title":"About","url":{{ "/about/" | relative_url | jsonify }},"kind":"Page","text":{{ site.author.bio | jsonify }},"body":""}
+]

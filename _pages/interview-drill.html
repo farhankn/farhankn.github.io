@@ -1,0 +1,27 @@
+---
+layout: page
+title: Drill
+description: Practise security interview questions one at a time and bring back the ones you miss.
+lead: One question at a time. Answer out loud, then reveal the answer in stages.
+permalink: /interview/drill/
+---
+<noscript><p>The drill needs JavaScript. You can still <a href="{{ '/interview/' | relative_url }}">read every topic</a> without it.</p></noscript>
+<form class="drill-setup" data-drill hidden>
+    <fieldset>
+        <legend>Topics</legend>
+        {% assign topics = site.interview | sort: "order" %}
+        {% for t in topics %}{% unless t.quick %}<label><input type="checkbox" name="topic" value="{{ t.slug }}" data-url="{{ t.url | relative_url }}" checked> {{ t.title }}</label>{% endunless %}{% endfor %}
+    </fieldset>
+    <fieldset>
+        <legend>Questions</legend>
+        <label><input type="radio" name="which" value="due" checked> Due for review, and new ones</label>
+        <label><input type="radio" name="which" value="learn"> Only those marked To learn</label>
+        <label><input type="radio" name="which" value="all"> Everything</label>
+    </fieldset>
+    <button class="btn btn-success">Start</button>
+    <p role="status" data-message></p>
+</form>
+<div class="drill" data-stage hidden></div>
+<p><a href="{{ '/interview/' | relative_url }}">Back to all topics</a></p>
+<script defer src="{{ '/assets/js/interview.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/interview-labs.js' | relative_url }}"></script>

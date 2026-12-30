@@ -1,0 +1,61 @@
+# The website directory at /links/. Add an entry under any group:
+#   - { name: Site name, url: "https://…", text: "One short sentence." }
+- group: Learn
+  items:
+    - { name: PortSwigger Web Security Academy, url: "https://portswigger.net/web-security", text: "Free web security course with a lab for every topic." }
+    - { name: Hacker101, url: "https://www.hacker101.com/", text: "Free video lessons from HackerOne." }
+    - { name: OWASP Top Ten, url: "https://owasp.org/www-project-top-ten/", text: "The most critical web application risks." }
+    - { name: PentesterLab, url: "https://pentesterlab.com/", text: "Exercises built around real vulnerabilities. Some are free." }
+- group: Practice labs
+  items:
+    - { name: Hack The Box, url: "https://www.hackthebox.com/", text: "Vulnerable machines and challenges at every difficulty." }
+    - { name: TryHackMe, url: "https://tryhackme.com/", text: "Guided rooms that run in the browser." }
+    - { name: Hacker101 CTF, url: "https://ctf.hacker101.com/", text: "Web challenges modelled on bug bounty targets." }
+    - { name: OverTheWire Natas, url: "https://overthewire.org/wargames/natas/", text: "Server-side web security wargame." }
+    - { name: Root Me, url: "https://www.root-me.org/", text: "Hundreds of challenges across web, network and crypto." }
+    - { name: picoCTF, url: "https://picoctf.org/", text: "Beginner-friendly CTF with a year-round practice archive." }
+    - { name: OWASP Juice Shop, url: "https://github.com/juice-shop/juice-shop", text: "Modern vulnerable web app to host yourself." }
+    - { name: DVWA, url: "https://github.com/digininja/DVWA", text: "Classic vulnerable PHP app with adjustable difficulty." }
+- group: Bug bounty platforms
+  items:
+    - { name: HackerOne, url: "https://www.hackerone.com/", text: "Bug bounty and vulnerability disclosure programmes." }
+    - { name: Bugcrowd, url: "https://www.bugcrowd.com/", text: "Crowdsourced security programmes." }
+    - { name: Intigriti, url: "https://www.intigriti.com/", text: "European bug bounty platform." }
+    - { name: YesWeHack, url: "https://www.yeswehack.com/", text: "Global bug bounty and disclosure platform." }
+- group: Reports and writeups
+  items:
+    - { name: HackerOne Hacktivity, url: "https://hackerone.com/hacktivity", text: "Publicly disclosed reports." }
+    - { name: Bug Bounty Disclosed Reports, url: "https://github.com/bugbountywithmarco/bugbounty-disclosed-reports", text: "Marco's Markdown archive of disclosed reports, and the source of this site's Reports page." }
+    - { name: Pentester Land, url: "https://pentester.land/writeups/", text: "Searchable list of bug bounty writeups." }
+    - { name: 0xdf hacks stuff, url: "https://0xdf.gitlab.io/", text: "Detailed Hack The Box walkthroughs." }
+    - { name: IppSec search, url: "https://ippsec.rocks/", text: "Search IppSec videos by technique." }
+- group: References
+  items:
+    - { name: OWASP Testing Guide, url: "https://owasp.org/www-project-web-security-testing-guide/", text: "Structured method for testing web applications." }
+    - { name: OWASP Cheat Sheets, url: "https://cheatsheetseries.owasp.org/", text: "Short guidance on how to fix and prevent flaws." }
+    - { name: HackTricks, url: "https://book.hacktricks.wiki/", text: "Techniques for pentests and CTFs." }
+    - { name: PayloadsAllTheThings, url: "https://github.com/swisskyrepo/PayloadsAllTheThings", text: "Payloads and bypasses by vulnerability." }
+    - { name: SecLists, url: "https://github.com/danielmiessler/SecLists", text: "Wordlists for discovery, fuzzing and passwords." }
+    - { name: GTFOBins, url: "https://gtfobins.github.io/", text: "Unix binaries that can bypass local restrictions." }
+    - { name: LOLBAS, url: "https://lolbas-project.github.io/", text: "Windows binaries, scripts and libraries that attackers reuse." }
+    - { name: Exploit Database, url: "https://www.exploit-db.com/", text: "Archive of public exploits." }
+    - { name: NVD, url: "https://nvd.nist.gov/", text: "US government database of known vulnerabilities." }
+- group: Tools
+  items:
+    - { name: Burp Suite, url: "https://portswigger.net/burp", text: "Intercepting proxy for testing web apps." }
+    - { name: ffuf, url: "https://github.com/ffuf/ffuf", text: "Fast web fuzzer." }
+    - { name: Nuclei, url: "https://github.com/projectdiscovery/nuclei", text: "Vulnerability scanner driven by templates." }
+    - { name: sqlmap, url: "https://github.com/sqlmapproject/sqlmap", text: "Automates finding and exploiting SQL injection." }
+    - { name: PEASS-ng, url: "https://github.com/peass-ng/PEASS-ng", text: "LinPEAS and WinPEAS privilege escalation scripts." }
+    - { name: CyberChef, url: "https://gchq.github.io/CyberChef/", text: "Encode, decode and transform data in the browser." }
+    - { name: Reverse Shell Generator, url: "https://www.revshells.com/", text: "Builds reverse shell commands for many languages." }
+    - { name: crt.sh, url: "https://crt.sh/", text: "Find subdomains in certificate transparency logs." }
+    - { name: Shodan, url: "https://www.shodan.io/", text: "Search engine for internet-connected devices." }
+- group: Blogs and news
+  items:
+    - { name: PortSwigger Research, url: "https://portswigger.net/research", text: "New web attack techniques." }
+    - { name: Google Project Zero, url: "https://googleprojectzero.blogspot.com/", text: "In-depth vulnerability research." }
+    - { name: Orange Tsai, url: "https://blog.orange.tw/", text: "Research on web and server vulnerabilities." }
+    - { name: Sam Curry, url: "https://samcurry.net/", text: "Web security research on large targets." }
+    - { name: Krebs on Security, url: "https://krebsonsecurity.com/", text: "Investigative reporting on cybercrime." }
+    - { name: BleepingComputer, url: "https://www.bleepingcomputer.com/", text: "Daily security news." }

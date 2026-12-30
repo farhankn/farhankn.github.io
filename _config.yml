@@ -1,40 +1,57 @@
-title: Mohammed Farhan | Cybersecurity Blog
-author: Mohammed Farhan
-email: mohammedfarhan.kn@gmail.com
-description: > # this means to ignore newlines until "show_exerpts:"
-  A Cybersecurity Professional and Developer who builds and breaks things. Checkout my blog and writeups for more information
-show_excerpts: true # set to true to show excerpts on the homepage
-
-# Minima date format
-# refer to http://shopify.github.io/liquid/filters/date/ if you want to customize this
-sass:
-  sass_dir: _sass
-
+# Site
+title: Mohammed Farhan
+tagline: Web security tutorials, writeups and links
+description: >-
+  Learn web security: tutorials, Hack The Box and bug bounty writeups,
+  and a searchable directory of security websites.
+url: https://farhankn.github.io
+baseurl: ""
+lang: en
 permalink: /posts/:title/
-texture:
-  title: Mohammed Farhan
-  tagline: Developer. Cybersecurity Consultant
-  date_format: "%b %-d, %Y"
-  style: black
-  showNav: true
-  showPicker: false
 
- # generate social links in footer
-  social_links:
-    twitter: farhankn
-    github:  farhankn
-    linkedIn: in/farhankn
-    rss: rss
- 
+author:
+  name: Mohammed Farhan
+  bio: Cybersecurity consultant and developer who builds and breaks things.
+  github: farhankn
+  twitter: farhankn
+  linkedin: farhankn
 
-# If you want to link only specific pages in your header, uncomment
-# this and add the path to the pages in order as they should show up
-#header_pages:
-# - about.md
+# Used by jekyll-seo-tag
+twitter:
+  username: farhankn
+  card: summary
+social:
+  name: Mohammed Farhan
+  links:
+    - https://github.com/farhankn
+    - https://twitter.com/farhankn
+    - https://www.linkedin.com/in/farhankn
 
-# Build settings
-# theme: texture
-
+# Build. Every plugin here is supported by GitHub Pages.
+include: [_pages]
+exclude: [README.md, LICENSE.txt, LICENSE-mediumish.txt, Gemfile, Gemfile.lock, vendor]
 plugins:
+  - jekyll-feed
   - jekyll-seo-tag
-#  - jekyll-feed
+  - jekyll-sitemap
+theme: null # layouts live in this repo; stops GitHub Pages adding its default theme
+markdown: kramdown
+sass:
+  style: compressed
+
+collections:
+  interview:
+    output: true
+    permalink: /interview/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      toc: true
+  - scope: { path: "", type: interview }
+    values:
+      layout: interview
+  - scope: { path: test.html }
+    values:
+      sitemap: false

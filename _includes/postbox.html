@@ -1,0 +1,12 @@
+{% assign cat = post.categories | first %}
+{% assign section = site.data.sections | where: "category", cat | first %}
+<div class="{{ include.class | default: 'col-lg-4 col-md-6' }} mb-30px">
+    <article class="card post-card h-100">
+        <div class="maxthumb">{% include cover.html %}</div>
+        <div class="card-body">
+            <h3 class="card-title"><a class="stretched-link" href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <p class="card-text">{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>
+            <p class="card-meta"><span>{{ section.title }}</span> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></p>
+        </div>
+    </article>
+</div>

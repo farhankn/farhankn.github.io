@@ -3,7 +3,9 @@ layout: post
 title:  "Deploying an internal container registry"
 description: Using Digital Ocean Kubernetes Platform to Build an Internal Container Registry 
 date:   2021-01-06 10:03:36 +0530
-categories: containers
+categories: blog
+tags: [kubernetes, containers]
+cover: 'helm install traefik traefik/traefik'
 ---
 
 

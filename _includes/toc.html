@@ -1,0 +1,16 @@
+{%- comment -%} Lists the h2 and h3 headings of include.html. Prints nothing for fewer than two. {%- endcomment -%}
+{%- assign count = 0 -%}
+{%- capture items -%}
+{%- assign nodes = include.html | split: "<h" -%}
+{%- for node in nodes -%}
+{%- assign level = node | slice: 0, 1 -%}
+{%- if level == "2" or level == "3" -%}
+{%- assign heading = node | split: "</h" | first -%}
+{%- assign id = heading | split: 'id="' | last | split: '"' | first -%}
+{%- assign tag = heading | split: ">" | first | append: ">" -%}
+<li class="toc-{{ level }}"><a href="#{{ id }}">{{ heading | remove_first: tag | strip_html }}</a></li>
+{%- assign count = count | plus: 1 -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if count > 1 -%}<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ul>{{ items }}</ul></nav>{%- endif -%}

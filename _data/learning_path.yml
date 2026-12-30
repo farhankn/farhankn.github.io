@@ -1,0 +1,41 @@
+- title: Understand HTTP
+  text: Requests, responses, headers, cookies and status codes. Everything after this step builds on them.
+  links:
+    - { name: MDN HTTP overview, url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" }
+- title: Set up a practice lab
+  text: Run a deliberately vulnerable app on your own machine, so you never test against a system you have no permission to touch.
+  links:
+    - { name: OWASP Juice Shop, url: "https://github.com/juice-shop/juice-shop" }
+    - { name: DVWA, url: "https://github.com/digininja/DVWA" }
+- title: Learn SQL injection
+  text: Break out of a query, read data you should not see, then learn why parameterised queries stop it.
+  links:
+    - { name: Topic and labs, url: "https://portswigger.net/web-security/sql-injection" }
+- title: Learn cross-site scripting
+  text: Reflected, stored and DOM-based. Focus on the context your input lands in.
+  links:
+    - { name: Topic and labs, url: "https://portswigger.net/web-security/cross-site-scripting" }
+- title: Break authentication and access control
+  text: Change an ID, drop a cookie, replay a request as another user.
+  links:
+    - { name: Authentication, url: "https://portswigger.net/web-security/authentication" }
+    - { name: Access control, url: "https://portswigger.net/web-security/access-control" }
+- title: Attack from the server's side
+  text: Make the server send requests for you with SSRF, and make it store files it should reject.
+  links:
+    - { name: SSRF, url: "https://portswigger.net/web-security/ssrf" }
+    - { name: File upload, url: "https://portswigger.net/web-security/file-upload" }
+- title: Move on to APIs and OAuth
+  text: Modern apps are mostly APIs. Find undocumented endpoints and flawed login flows.
+  links:
+    - { name: API testing, url: "https://portswigger.net/web-security/api-testing" }
+    - { name: OAuth, url: "https://portswigger.net/web-security/oauth" }
+- title: Follow a testing method
+  text: Work through an application in a fixed order, so your coverage does not depend on luck.
+  links:
+    - { name: OWASP Web Security Testing Guide, url: "https://owasp.org/www-project-web-security-testing-guide/" }
+- title: Read reports, then hunt
+  text: Study disclosed reports, choose one programme, and read its scope before you send a request.
+  links:
+    - { name: HackerOne Hacktivity, url: "https://hackerone.com/hacktivity" }
+    - { name: Pentester Land writeups, url: "https://pentester.land/writeups/" }

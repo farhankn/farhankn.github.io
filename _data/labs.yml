@@ -1,0 +1,12 @@
+# Interactive demos. The code for each is in assets/js/interview-labs.js.
+exfil: {title: Hide a secret in DNS queries, text: "Type something and see the lookups a defender would find in the logs. Nothing is sent."}
+ttl: {title: Guess the system from a TTL, text: "Enter the TTL of a packet you received."}
+origin: {title: Same origin or not?, text: "Two URLs share an origin only if the scheme, host and port all match."}
+samesite: {title: Will the browser send the cookie?, text: "Pick a SameSite setting and the kind of request."}
+sqli: {title: Break the query, text: "The same input goes to a query built by joining strings and to a parameterised one. The database is a toy in this page."}
+overflow: {title: Overflow a stack buffer, text: "Write past the end of a 16-byte buffer, then switch mitigations on and see what the attacker needs next."}
+transform: {title: "Encode, hash, encrypt", text: "Change one letter and compare. This uses real SHA-256 and AES-GCM in your browser."}
+dh: {title: Agree a secret in public, text: "Tiny numbers, real maths: p = 23 and g = 5."}
+modes: {title: Why ECB leaks, text: "Real AES with a random key. The picture is encrypted once with each mode."}
+redos: {title: Count the backtracking, text: "Both patterns look for a run of a's and nothing else. The input ends in “!”, so both must fail."}
+shift: {title: Break a shift cipher, text: "There are only 25 keys, so you can try them all."}

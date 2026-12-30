@@ -1,0 +1,37 @@
+---
+layout: page
+title: Writeups
+description: Hack The Box machine walkthroughs, bug bounty reports and exploit development notes.
+lead: Hack The Box machines, bug bounty reports and exploit development.
+permalink: /writeups/
+---
+<div data-filter>
+    <div class="filter-bar" hidden>
+        <div class="filter-buttons" role="group" aria-label="Writeup type">
+            <button type="button" data-group="" aria-pressed="true">All</button>
+            {% for type in site.data.writeup_types %}<button type="button" data-group="{{ type.id }}" aria-pressed="false">{{ type.title }}</button>{% endfor %}
+        </div>
+        <input class="form-control" type="search" placeholder="Filter writeups" aria-label="Filter writeups">
+    </div>
+    <ul class="entry-list">
+        {% for post in site.categories.writeups %}
+        {% assign type = site.data.writeup_types | where: "id", post.writeup_type | first %}
+        <li data-item="{{ post.writeup_type }}">
+            <div>
+                <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+                <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>
+            </div>
+            <ul class="entry-facts">
+                <li>{{ type.title }}</li>
+                {% if post.os %}<li>{{ post.os }}</li>{% endif %}
+                {% if post.difficulty %}<li>{{ post.difficulty }}</li>{% endif %}
+                {% if post.severity %}<li>{{ post.severity }}</li>{% endif %}
+                {% if post.weakness %}<li>{{ post.weakness }}</li>{% endif %}
+                <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></li>
+            </ul>
+        </li>
+        {% endfor %}
+    </ul>
+    {% for type in site.data.writeup_types %}<p class="empty" data-empty="{{ type.id }}" hidden>{{ type.empty }}</p>{% endfor %}
+    <p class="empty" data-empty="" hidden>Nothing matches that filter. Try a shorter word or choose All.</p>
+</div>

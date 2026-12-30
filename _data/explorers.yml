@@ -1,0 +1,38 @@
+# Lists you open one row at a time: {% include explorer.html id="osi" %}
+osi:
+  title: The seven layers, from the top
+  items:
+    - {name: "7. Application", hint: "HTTP, DNS, SMTP, SSH", unit: Data, attack: "Injection, broken access control, application-layer floods.", defend: "Input handling, authentication, a WAF as a second layer."}
+    - {name: "6. Presentation", hint: "Encoding, compression, encryption", unit: Data, attack: "CRIME and BREACH, unsafe deserialisation.", defend: "Modern TLS, no compression of secrets, strict parsers."}
+    - {name: "5. Session", hint: "Setting up and ending conversations", unit: Data, attack: "Session fixation and hijacking.", defend: "New session ID at login, short lifetimes."}
+    - {name: "4. Transport", hint: "TCP, UDP, ports", unit: "Segment, or datagram for UDP", attack: "SYN floods, port scans, reset injection.", defend: "SYN cookies, stateful firewalls, rate limits."}
+    - {name: "3. Network", hint: "IP, ICMP, routing", unit: Packet, attack: "IP spoofing, BGP hijacks, ICMP tunnels.", defend: "Source filtering, RPKI, segmentation."}
+    - {name: "2. Data link", hint: "Ethernet, MAC addresses, switches", unit: Frame, attack: "ARP spoofing, MAC flooding, VLAN hopping.", defend: "Dynamic ARP Inspection, DHCP snooping, port security."}
+    - {name: "1. Physical", hint: "Cables, radio, light", unit: Bits, attack: "Taps, rogue access points, jamming.", defend: "Locked rooms, and encryption at the layers above."}
+stride:
+  title: STRIDE, letter by letter
+  items:
+    - {name: Spoofing, hint: "breaks authenticity", example: "Logging in with a stolen password.", question: "How do we know who this is?", defend: "Strong authentication, mutual TLS, signed messages."}
+    - {name: Tampering, hint: "breaks integrity", example: "Changing the price in a request.", question: "Who can change this, and would we notice?", defend: "Server-side checks, signatures, file integrity monitoring."}
+    - {name: Repudiation, hint: "breaks accountability", example: "“I never approved that payment.”", question: "Could we prove who did it?", defend: "Append-only logs stored somewhere else."}
+    - {name: Information disclosure, hint: "breaks confidentiality", example: "A public storage bucket.", question: "Who can read this, in transit and at rest?", defend: "Encryption, least privilege, collecting less."}
+    - {name: Denial of service, hint: "breaks availability", example: "One slow regular expression that ties up a CPU.", question: "What is the most expensive request a stranger can make?", defend: "Rate limits, quotas, timeouts, spare capacity."}
+    - {name: Elevation of privilege, hint: "breaks authorisation", example: "A normal user calling an admin route.", question: "Where is the permission checked, every time?", defend: "Checks on the server for each request, sandboxing."}
+volatility:
+  title: Collect in this order
+  items:
+    - {name: "1. CPU registers and cache", hint: "gone in nanoseconds", holds: "What is executing right now.", note: "Rarely practical to collect on its own."}
+    - {name: "2. Memory", hint: "gone at power-off", holds: "Processes, network connections, encryption keys, injected code and malware that never touches the disk.", note: "Take it before you pull the plug."}
+    - {name: "3. Live network state", hint: "gone in seconds to minutes", holds: "Open connections, the ARP cache and the routing table.", note: "Shows who the host is talking to."}
+    - {name: "4. Disk", hint: "lasts until overwritten", holds: "Files, deleted records, timestamps and swap.", note: "Image it through a write blocker and hash the image."}
+    - {name: "5. Remote logs", hint: "lasts as long as you keep them", holds: "A record the attacker could not edit from the host.", note: "Check how long they are kept before they expire."}
+    - {name: "6. Backups and archives", hint: "lasts for months or years", holds: "What the system looked like before.", note: "Useful for finding when things changed."}
+picerl:
+  title: The six phases
+  items:
+    - {name: "1. Preparation", hint: "before anything happens", do: "Playbooks, logging, access and a way to talk that does not depend on the systems under attack.", trap: "Writing the plan during the incident."}
+    - {name: "2. Identification", hint: "is it real, and how big?", do: "Confirm, scope, set a severity and start the timeline.", trap: "Acting on a hunch before you know the scope."}
+    - {name: "3. Containment", hint: "stop the spread", do: "Isolate hosts and disable accounts, first quickly and then properly.", trap: "Too early tips off the attacker. Too late lets the damage grow."}
+    - {name: "4. Eradication", hint: "remove the cause", do: "Rebuild, rotate credentials and close the way in.", trap: "Deleting the malware and leaving the stolen password valid."}
+    - {name: "5. Recovery", hint: "back to normal", do: "Restore from a known-good state and watch closely for a return.", trap: "Restoring a backup that was already compromised."}
+    - {name: "6. Lessons learned", hint: "within a week or two", do: "A blameless review with owners and dates for each fix.", trap: "Fixing this one case instead of the whole class of problem."}

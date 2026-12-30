@@ -1,0 +1,603 @@
+# Step-by-step diagrams. Use one in a page with {% include diagram.html id="dns" %}
+#
+# lanes: names across the top. A step is [from lane, to lane, label, text, tone].
+#        Lanes count from 0. The same lane twice draws a note on that lane.
+# nodes: boxes on a grid. Each is [id, column, row, name, tone, width]; the last two are optional.
+#        A step is ["a>b b>c", label, text, tone]. An id without ">" lights up that box.
+# zones: dashed outlines, [name, column, row, columns, rows].
+# tone:  attack or defend. Leave it out for ordinary steps.
+
+# Networking
+dns:
+  title: How a DNS lookup is resolved
+  lanes: [Browser, Resolver, Root, ".com", Name server]
+  views:
+    - name: Nothing cached
+      steps:
+        - [0, 1, "A record for www.example.com?", "The browser and the operating system check their own caches first. On a miss they ask the recursive resolver."]
+        - [1, 2, "Where is .com?", "The resolver starts at a root server, whose address it already has in its root hints."]
+        - [2, 1, "NS for .com", "The root does not know the answer. It refers the resolver to the .com servers."]
+        - [1, 3, "Where is example.com?", "The resolver asks a .com server the same way."]
+        - [3, 1, "NS for example.com", "Another referral, this time to the servers that hold the zone."]
+        - [1, 4, "www.example.com?", "The authoritative server owns the record."]
+        - [4, 1, "A 192.0.2.10, TTL 300", "The final answer, with the number of seconds it may be cached."]
+        - [1, 0, "192.0.2.10", "The resolver caches the answer and passes it back. The next lookup skips the whole walk until the TTL runs out."]
+    - name: Cache poisoning
+      steps:
+        - [0, 1, "www.example.com?", "A lookup the attacker triggered or waited for."]
+        - [1, 4, "www.example.com?", "The resolver asks the real server, using a random query ID and source port."]
+        - [1, 1, "Forged answers arrive", "The attacker floods the resolver with fake replies, guessing the ID and port. The first match wins and is cached for everyone.", attack]
+        - [1, 0, "Attacker's address", "If a guess lands, every user of this resolver is sent to the attacker until the TTL runs out.", attack]
+        - [1, 1, "Validate the signature", "Port and ID randomisation make guessing hard. DNSSEC goes further: a forged record has no valid signature, so it is rejected.", defend]
+arp:
+  title: ARP and ARP spoofing
+  lanes: [Victim, Attacker, Gateway]
+  views:
+    - name: Normal ARP
+      steps:
+        - [0, 2, "Who has 192.0.2.1?", "The victim broadcasts the question to everyone on the local network."]
+        - [2, 0, "192.0.2.1 is at my MAC", "The owner answers directly and the victim caches the pairing."]
+        - [0, 2, "Traffic to the internet", "Frames now go to the gateway's MAC address."]
+    - name: Spoofed
+      steps:
+        - [1, 0, "192.0.2.1 is at MY MAC", "The attacker sends a reply nobody asked for. ARP has no authentication, so the victim believes it.", attack]
+        - [1, 2, "The victim is at MY MAC", "The same lie in the other direction poisons the gateway.", attack]
+        - [0, 1, "Traffic to the internet", "The victim's frames now go to the attacker.", attack]
+        - [1, 2, "Forwarded, read or changed", "The attacker passes the traffic on so that nothing looks broken.", attack]
+        - [1, 1, "TLS still protects content", "Against HTTPS the attacker sees where traffic goes and how much, not what it says.", defend]
+        - [0, 0, "Dynamic ARP Inspection", "The switch compares each ARP reply with the DHCP snooping table and drops forgeries.", defend]
+dhcp:
+  title: The DHCP DORA exchange
+  lanes: [Client, Rogue server, DHCP server]
+  views:
+    - name: Normal lease
+      steps:
+        - [0, 2, "Discover (broadcast)", "The client has no address, so it sends from 0.0.0.0:68 to 255.255.255.255:67."]
+        - [2, 0, "Offer 192.0.2.50", "The server offers an address, lease time, gateway and DNS servers."]
+        - [0, 2, "Request 192.0.2.50", "Also broadcast, so that any other server knows its offer was not taken."]
+        - [2, 0, "Ack", "The lease is committed. The client tries to renew it when half the lease has passed."]
+    - name: Rogue server
+      steps:
+        - [0, 1, "Discover (broadcast)", "Everyone on the segment hears a broadcast, including the attacker."]
+        - [1, 0, "Offer, gateway = attacker", "The rogue server answers first and names itself as gateway or DNS server.", attack]
+        - [0, 1, "All traffic", "The client now sends its traffic through the attacker.", attack]
+        - [2, 2, "DHCP snooping", "The switch accepts offers only from trusted ports, so the rogue offer never reaches the client.", defend]
+traceroute:
+  title: How traceroute finds each hop
+  lanes: [You, Router 1, Router 2, Server]
+  views:
+    - name: Trace
+      steps:
+        - [0, 1, "Probe, TTL 1", "Router 1 lowers the TTL to 0 and has to drop the packet."]
+        - [1, 0, "Time Exceeded", "The ICMP error comes from Router 1's address. That is hop 1."]
+        - [0, 2, "Probe, TTL 2", "This one survives Router 1 and expires at Router 2."]
+        - [2, 0, "Time Exceeded", "Hop 2 found. A star in the output means no reply came back, not that the hop is down."]
+        - [0, 3, "Probe, TTL 3", "Now the TTL is large enough to arrive."]
+        - [3, 0, "Port Unreachable", "The destination replies differently, so traceroute knows it is done. ICMP probes get an Echo Reply instead, and TCP probes a SYN-ACK or RST."]
+pki:
+  title: What a person in the middle can do against TLS
+  lanes: [Browser, Attacker, Real site]
+  views:
+    - name: Copied certificate
+      steps:
+        - [0, 1, "ClientHello", "The attacker controls the path and answers in place of the site."]
+        - [1, 2, "ClientHello", "Certificates are public, so the attacker can fetch the real one."]
+        - [2, 1, "Real certificate", "It contains the site's public key, not its private key."]
+        - [1, 0, "Real certificate, replayed", "The name matches and the chain is valid.", attack]
+        - [0, 1, "Prove you hold the key", "The handshake must be signed with the matching private key. The attacker cannot, so the connection fails.", defend]
+    - name: Attacker's own certificate
+      steps:
+        - [0, 1, "ClientHello", "Same position on the path."]
+        - [1, 0, "Self-made certificate", "The attacker does hold this private key.", attack]
+        - [0, 0, "Chain does not reach a trusted root", "The browser stops with a warning. With HSTS the user cannot click through it.", defend]
+    - name: Installed root
+      steps:
+        - [0, 0, "Extra root in the trust store", "A company's device management, or malware, adds its own certificate authority."]
+        - [0, 1, "ClientHello", "The proxy answers for every site."]
+        - [1, 0, "Certificate made on the spot", "It chains to a root the browser now trusts, so there is no warning.", attack]
+        - [1, 2, "Second TLS connection", "Traffic is decrypted in the middle. Corporate TLS inspection works exactly like this.", attack]
+tor:
+  title: What each Tor relay knows
+  nodes:
+    - [you, 0, 0, You]
+    - [guard, 1, 0, Guard relay]
+    - [middle, 2, 0, Middle relay]
+    - [exit, 2, 1, Exit relay]
+    - [site, 1, 1, Website]
+    - [watcher, 0, 1, Observer, attack]
+  views:
+    - name: Circuit
+      steps:
+        - ["you", "Three layers of encryption", "Your client wraps each request once for each relay."]
+        - ["you>guard", "Guard peels the first layer", "It knows your address. It does not know which site you want."]
+        - ["guard>middle", "Middle peels the second", "It knows neither end, only the relays on each side."]
+        - ["middle>exit", "Exit peels the last", "It sees the destination but not who you are."]
+        - ["exit>site", "Plain connection to the site", "Without HTTPS, the exit relay can read and change this traffic."]
+    - name: Correlation
+      steps:
+        - ["you>guard watcher>you", "Watch one end", "An observer near you sees when you send and how much.", attack]
+        - ["exit>site watcher>site", "Watch the other end", "The same observer sees traffic leave the exit relay.", attack]
+        - ["watcher", "Match timing and volume", "The two patterns line up. Nothing was decrypted. Tor says openly that it does not defend against this.", attack]
+bgp:
+  title: How a more-specific BGP route hijacks traffic
+  nodes:
+    - [user, 0, 0, User's network]
+    - [isp, 1, 0, Transit ISP]
+    - [victim, 2, 0, "Real owner /16"]
+    - [attacker, 2, 1, "Attacker /24", attack]
+    - [rpki, 0, 1, RPKI records, defend]
+  views:
+    - name: Normal
+      steps:
+        - ["victim>isp", "Announce the /16", "The owner tells its neighbours it can deliver this block of addresses."]
+        - ["isp>user", "The route spreads", "Each network passes it on and adds its own number to the path."]
+        - ["user>isp isp>victim", "Traffic follows the route", "Packets reach the real owner."]
+    - name: Hijack
+      steps:
+        - ["attacker>isp", "Announce a /24 inside the /16", "Plain BGP does not check who owns the addresses.", attack]
+        - ["isp", "Longest prefix wins", "Routers always prefer the more specific route, whatever the path length.", attack]
+        - ["user>isp isp>attacker", "Traffic diverts", "The attacker can drop it, read what is not encrypted, or pass it on.", attack]
+    - name: With RPKI
+      steps:
+        - ["rpki>isp", "Fetch signed origins", "The owner has published which network may originate the block, and the longest prefix allowed.", defend]
+        - ["attacker>isp", "Announce the /24", "The origin does not match the signed record.", attack]
+        - ["isp", "Route rejected as invalid", "Origin validation drops it. It checks only the origin, so a forged path can still get through.", defend]
+        - ["user>isp isp>victim", "Traffic still reaches the owner", "The legitimate /16 stays in use."]
+tls:
+  title: The TLS handshake
+  lanes: [Client, Server]
+  views:
+    - name: TLS 1.3
+      steps:
+        - [0, 1, "ClientHello + key share", "The client lists its cipher suites and guesses a key exchange group, sending its half of the exchange straight away."]
+        - [1, 0, "ServerHello + key share", "The server picks a suite and sends its half. Both sides can now derive keys, so everything after this is encrypted."]
+        - [1, 0, "Certificate, CertificateVerify", "The certificate says who the server is. The signature over the handshake proves it holds the private key."]
+        - [1, 0, "Finished", "A checksum of the whole handshake, which exposes any tampering."]
+        - [0, 0, "Check the certificate", "Name, dates, chain to a trusted root, and the signature."]
+        - [0, 1, "Finished + first request", "Application data flows after one round trip."]
+    - name: TLS 1.2
+      steps:
+        - [0, 1, "ClientHello", "Supported versions and cipher suites. No key share yet."]
+        - [1, 0, "ServerHello, Certificate", "These are sent in the clear, so an observer can read the certificate."]
+        - [1, 0, "ServerKeyExchange", "The server's half of the exchange, signed. Old RSA suites skipped this step and had no forward secrecy."]
+        - [0, 1, "ClientKeyExchange, Finished", "The client's half. That completes the first round trip."]
+        - [1, 0, "Finished", "The second round trip ends here."]
+        - [0, 1, "First request", "Only now can the client send data."]
+tcp:
+  title: The TCP handshake and the SYN flood
+  lanes: [Client, Attacker, Server]
+  views:
+    - name: Handshake
+      steps:
+        - [0, 2, "SYN, seq = x", "The client picks a starting sequence number."]
+        - [2, 0, "SYN-ACK, seq = y, ack = x+1", "The server picks its own and remembers the half-open connection."]
+        - [0, 2, "ACK, ack = y+1", "Both sides agree on both numbers. Data can flow."]
+    - name: SYN flood
+      steps:
+        - [1, 2, "SYN from a fake address", "The source address is spoofed.", attack]
+        - [2, 2, "Reserve memory, send SYN-ACK", "The reply goes to an address that never asked, so no ACK comes back."]
+        - [1, 2, "Thousands more SYNs", "Each one takes a slot in the queue of half-open connections.", attack]
+        - [0, 2, "SYN", "A real client arrives and there is no room for it."]
+    - name: SYN cookies
+      steps:
+        - [1, 2, "SYN flood", "The same attack.", attack]
+        - [2, 2, "Store nothing", "The server encodes the connection details in its sequence number instead of memory.", defend]
+        - [0, 2, "SYN", "A real client arrives."]
+        - [2, 0, "SYN-ACK, seq = cookie", "Same trick for everyone.", defend]
+        - [0, 2, "ACK, cookie + 1", "The cookie checks out, so the server creates the connection now."]
+reflection:
+  title: UDP reflection and amplification
+  lanes: [Attacker, Open server, Victim]
+  views:
+    - name: Attack
+      steps:
+        - [0, 1, "Small query, source = victim", "UDP has no handshake, so nothing checks the source address.", attack]
+        - [1, 2, "Large reply", "The server answers the address it was given.", attack]
+        - [0, 1, "Repeat across many servers", "DNS, NTP and memcached can return far more bytes than they receive.", attack]
+        - [1, 2, "Flood", "The victim sees traffic from legitimate servers, not from the attacker.", attack]
+        - [0, 0, "Source address filtering", "Networks that drop outgoing packets with a source they do not own stop the spoofing where it starts.", defend]
+cam:
+  title: Filling a switch's MAC table
+  nodes:
+    - [alice, 0, 0, Alice]
+    - [bob, 2, 0, Bob]
+    - [switch, 1, 0, Switch]
+    - [table, 1, 1, MAC table]
+    - [attacker, 0, 1, Attacker, attack]
+  views:
+    - name: Normal
+      steps:
+        - ["alice>switch", "Frame for Bob", "The switch notes which port Alice is on."]
+        - ["switch>table", "Look up Bob's MAC", "The table says which port to use."]
+        - ["switch>bob", "Send to one port", "Nobody else sees the frame."]
+    - name: Flooded
+      steps:
+        - ["attacker>switch", "Thousands of fake MACs", "Each frame has a new random source address.", attack]
+        - ["switch>table", "Table is full", "There is no space left to learn real addresses.", attack]
+        - ["alice>switch", "Frame for Bob", "The switch does not know where Bob is."]
+        - ["switch>bob switch>attacker", "Send to every port", "The switch behaves like a hub, and the attacker receives a copy.", attack]
+    - name: Port security
+      steps:
+        - ["attacker>switch", "Thousands of fake MACs", "The same flood.", attack]
+        - ["switch", "Limit reached, port shut", "The switch allows only a few addresses per port and closes this one.", defend]
+        - ["alice>switch switch>bob", "Normal delivery", "Everyone else carries on."]
+url:
+  title: From typing a URL to seeing the page
+  lanes: [Browser, DNS, Server]
+  views:
+    - name: Page load
+      steps:
+        - [0, 1, "Address of example.com?", "Caches first, then a recursive resolver."]
+        - [1, 0, "192.0.2.10", "Attack surface: poisoning, or a hijacked domain."]
+        - [0, 2, "TCP handshake", "SYN, SYN-ACK, ACK. Attack surface: SYN floods and port scans."]
+        - [0, 2, "TLS handshake", "The server proves who it is and both sides agree keys. Attack surface: a rogue certificate authority, or stripping HTTPS."]
+        - [0, 2, "GET / with headers", "Method, path, Host and cookies. Attack surface: every input the application reads."]
+        - [2, 0, "200 OK, headers, HTML", "Security headers arrive here: HSTS, CSP and cookie flags."]
+        - [0, 0, "Parse and render", "Scripts run under the same-origin policy. Attack surface: XSS."]
+
+# Web
+cors:
+  title: A CORS preflight
+  lanes: [Page script, Browser, API]
+  views:
+    - name: Allowed
+      steps:
+        - [0, 1, "fetch(PUT, JSON)", "A page on app.example calls api.example. PUT with JSON is not a simple request."]
+        - [1, 2, "OPTIONS, Origin: app.example", "The browser asks before sending the real request."]
+        - [2, 1, "Allow-Origin: app.example", "The API names the origin, methods and headers it accepts."]
+        - [1, 2, "PUT", "The real request goes out."]
+        - [2, 1, "200 + Allow-Origin", "The header is needed again on the real response."]
+        - [1, 0, "Response readable", "The script gets the data."]
+    - name: Not allowed
+      steps:
+        - [0, 1, "fetch(PUT, JSON)", "This time the page is on evil.example.", attack]
+        - [1, 2, "OPTIONS, Origin: evil.example", "The browser sets Origin. The script cannot change it."]
+        - [2, 1, "No matching header", "The API does not list this origin.", defend]
+        - [1, 0, "Blocked", "The PUT is never sent. A simple GET or form POST would have been sent, but the response would stay hidden.", defend]
+    - name: Reflected origin bug
+      steps:
+        - [0, 1, "fetch(credentials: include)", "evil.example asks for the victim's data, cookies included.", attack]
+        - [1, 2, "GET + cookie, Origin: evil.example", "The browser attaches the cookie if its SameSite setting allows it."]
+        - [2, 1, "Allow-Origin: evil.example, Allow-Credentials: true", "The API copies back whatever origin it was sent. That trusts everyone.", attack]
+        - [1, 0, "Account data", "The attacker's page reads the victim's private response.", attack]
+csrf:
+  title: Cross-site request forgery
+  lanes: [Evil page, Victim's browser, Bank]
+  views:
+    - name: No defence
+      steps:
+        - [1, 2, "Log in", "The bank sets a session cookie."]
+        - [0, 1, "Hidden form, submits itself", "The victim opens the attacker's page in another tab.", attack]
+        - [1, 2, "POST /transfer + cookie", "The browser attaches the bank's cookie because the request goes to the bank.", attack]
+        - [2, 2, "Looks genuine", "Valid session, valid form. The money moves. The attacker never sees the response and does not need to.", attack]
+    - name: SameSite cookie
+      steps:
+        - [1, 2, "Log in", "The session cookie is set with SameSite=Lax."]
+        - [0, 1, "Hidden form, submits itself", "Same attack.", attack]
+        - [1, 2, "POST /transfer, no cookie", "The request comes from another site, so the browser leaves the cookie out.", defend]
+        - [2, 1, "401", "To the bank this is a stranger.", defend]
+    - name: CSRF token
+      steps:
+        - [2, 1, "Form with a random token", "Every genuine form carries a value tied to the session."]
+        - [0, 1, "Hidden form, no token", "The attacker cannot read the bank's page, so cannot learn the token.", attack]
+        - [1, 2, "POST + cookie, no token", "The cookie arrives, the token does not."]
+        - [2, 1, "403", "The bank rejects it.", defend]
+xss:
+  title: Stored cross-site scripting
+  lanes: [Attacker, Site, Victim's browser]
+  views:
+    - name: Vulnerable
+      steps:
+        - [0, 1, "Comment with <script>", "The site saves the comment exactly as written.", attack]
+        - [2, 1, "GET /comments", "The victim visits a page they trust."]
+        - [1, 2, "HTML with the script in it", "The browser cannot tell the attacker's script from the site's own.", attack]
+        - [2, 2, "Script runs as the site", "It can read the page, call APIs as the victim, and read cookies that are not HttpOnly.", attack]
+        - [2, 0, "Stolen data", "Everyone who opens the page is hit.", attack]
+    - name: Encoded output
+      steps:
+        - [0, 1, "Comment with <script>", "Same input.", attack]
+        - [2, 1, "GET /comments", "Same visit."]
+        - [1, 2, "&lt;script&gt;", "The site encodes for the place it writes to. The browser shows the text and runs nothing.", defend]
+        - [2, 2, "CSP as a second layer", "If one output is missed, a strict policy still blocks inline scripts.", defend]
+ssrf:
+  title: SSRF to cloud credentials
+  lanes: [Attacker, Web app, Metadata service, Cloud API]
+  views:
+    - name: IMDSv1
+      steps:
+        - [0, 1, "Please fetch 169.254.169.254", "The app has a feature that fetches a URL for you. The attacker supplies an internal one.", attack]
+        - [1, 2, "GET role credentials", "The attacker cannot reach this address. The server can.", attack]
+        - [2, 1, "Temporary keys", "The metadata service answers any plain GET from the machine."]
+        - [1, 0, "Keys in the response", "The app returns what it fetched.", attack]
+        - [0, 3, "Signed API calls", "The attacker now has everything the server's role can do.", attack]
+    - name: IMDSv2
+      steps:
+        - [0, 1, "Please fetch 169.254.169.254", "Same request.", attack]
+        - [1, 2, "GET, no token", "Most SSRF bugs control the URL only, not the method or headers."]
+        - [2, 1, "401", "A token must first be requested with a PUT and a special header.", defend]
+        - [1, 0, "Nothing useful", "Still fix the bug: allow only known destinations, block internal ranges and keep the role small.", defend]
+
+# Infrastructure
+containers:
+  title: Where the boundary sits in a VM and in a container
+  nodes:
+    - [vapp, 0, 0, App]
+    - [vkernel, 0, 1, Guest kernel]
+    - [hyper, 0, 2, Hypervisor]
+    - [vhost, 0, 3, Hardware]
+    - [capp, 1, 0, Container A]
+    - [cother, 2, 0, Container B]
+    - [ckernel, 1, 1, Shared host kernel, "", 2]
+    - [chost, 1, 2, Hardware, "", 2]
+  views:
+    - name: Normal
+      steps:
+        - ["vapp>vkernel", "VM: system call", "The app talks to a kernel that belongs to this VM alone."]
+        - ["vkernel>hyper hyper>vhost", "VM: through the hypervisor", "A small interface separates guests from each other and from the hardware."]
+        - ["capp>ckernel cother>ckernel", "Containers: system calls", "Both containers call the same kernel. Namespaces limit what each can see, and cgroups what it can use."]
+        - ["ckernel>chost", "Containers: straight to hardware", "One layer fewer, so they start fast and weigh little."]
+    - name: Kernel bug
+      steps:
+        - ["vapp>vkernel", "VM: exploit the kernel", "The attacker owns the guest kernel.", attack]
+        - ["hyper", "VM: still contained", "Leaving the VM needs a second bug, in the hypervisor.", defend]
+        - ["capp>ckernel", "Container: exploit the kernel", "The same kind of bug now hits the host's kernel.", attack]
+        - ["ckernel>cother", "Container: escaped", "The attacker reaches every other container on the machine.", attack]
+impersonation:
+  title: Escalating through a service account
+  nodes:
+    - [dev, 0, 0, Stolen user login, attack]
+    - [compute, 1, 0, New VM or function]
+    - [sa, 2, 0, Service account]
+    - [data, 2, 1, Project data]
+    - [iam, 0, 1, IAM policy, defend]
+  views:
+    - name: Attack
+      steps:
+        - ["dev", "A low-privilege login", "It cannot read the data. It can deploy code and act as a service account.", attack]
+        - ["dev>compute", "Deploy a small job", "The attacker chooses which service account the job runs as.", attack]
+        - ["compute>sa", "Ask for the account's token", "The platform hands it over, because the job is running as that account.", attack]
+        - ["sa>data", "Read everything it can", "The attacker now holds the account's permissions, which are often far too broad.", attack]
+    - name: Defence
+      steps:
+        - ["iam>dev", "Limit who can act as whom", "Grant ActAs or PassRole on single accounts, not on the whole project.", defend]
+        - ["iam>sa", "Shrink the account", "One account for each workload, with only the permissions it uses. No exported keys.", defend]
+        - ["sa>data", "Alert on unusual use", "A new location, a new caller or a new API for this account is worth a look.", defend]
+beyondcorp:
+  title: Zero trust access
+  nodes:
+    - [user, 0, 0, User + device]
+    - [proxy, 1, 0, Access proxy, defend]
+    - [app, 2, 0, Internal app]
+    - [idp, 0, 1, Identity provider]
+    - [policy, 1, 1, Policy engine, defend]
+    - [inv, 2, 1, Device inventory]
+  views:
+    - name: Good request
+      steps:
+        - ["user>proxy", "Ask for the app", "It makes no difference whether the user is in the office or a café."]
+        - ["proxy>policy", "Is this allowed?", "Every request is checked, not just the first."]
+        - ["policy>idp", "Who is it?", "Strong authentication, ideally phishing-resistant."]
+        - ["policy>inv", "Is the device healthy?", "Managed, patched and encrypted."]
+        - ["proxy>app", "Allowed", "Access to this app only, not to a network."]
+    - name: Stolen password
+      steps:
+        - ["user>proxy", "Correct password, unknown laptop", "The attacker has valid credentials.", attack]
+        - ["proxy>policy policy>inv", "Device not in the inventory", "The password alone is not enough.", defend]
+        - ["proxy", "Denied", "There is no trusted inside network to land on, so nowhere to move to.", defend]
+log4shell:
+  title: Log4Shell step by step
+  lanes: [Attacker, App + Log4j, Attacker's LDAP]
+  views:
+    - name: Vulnerable
+      steps:
+        - [0, 1, "User-Agent: ${jndi:ldap://…}", "Any field that gets logged will do.", attack]
+        - [1, 1, "Log4j expands the text", "The logger treats part of the message as an instruction. Data has become code.", attack]
+        - [1, 2, "LDAP lookup", "The server makes an outgoing connection.", attack]
+        - [2, 1, "Points to a Java class", "The reply sends the server somewhere to load code from, or carries a harmful object.", attack]
+        - [1, 1, "Code runs", "Remote code execution with the app's permissions.", attack]
+    - name: Defended
+      steps:
+        - [0, 1, "User-Agent: ${jndi:ldap://…}", "Same request.", attack]
+        - [1, 1, "Patched: written as plain text", "Fixed versions no longer expand lookups in messages.", defend]
+        - [1, 2, "Outgoing traffic blocked", "Egress filtering would also have broken the chain here, even without the patch.", defend]
+
+# Cryptography
+chain:
+  title: Checking a certificate chain
+  nodes:
+    - [root, 0, 0, Root CA]
+    - [store, 1, 0, Trust store, defend]
+    - [inter, 0, 1, Intermediate CA]
+    - [ct, 1, 1, Transparency log, defend]
+    - [leaf, 0, 2, example.com]
+    - [browser, 1, 2, Browser]
+  views:
+    - name: Issuing
+      steps:
+        - ["root>inter", "Root signs the intermediate", "The root key stays offline, so it is rarely exposed."]
+        - ["inter>leaf", "Intermediate signs the site", "The certificate binds the name example.com to the site's public key."]
+        - ["inter>ct", "Certificate is logged", "Public logs let the owner spot a certificate they never asked for."]
+    - name: Checking
+      steps:
+        - ["leaf>browser", "Site sends its certificate", "The intermediate comes with it. The root does not need to."]
+        - ["leaf>inter inter>root", "Follow the signatures up", "Each certificate must be signed by the next."]
+        - ["root>store", "Is the root trusted here?", "The list ships with the browser or the operating system."]
+        - ["browser", "Name, dates, revocation", "All must pass. The result proves who the site is, not that it is honest."]
+
+# Identity
+sessions:
+  title: Logging out with a session and with a JWT
+  lanes: [Browser, App, Session store]
+  views:
+    - name: Server-side session
+      steps:
+        - [0, 1, "Log in", "The password is checked once."]
+        - [1, 2, "Save session abc123", "The state lives on the server."]
+        - [1, 0, "Cookie: abc123", "The browser holds only a random ID."]
+        - [0, 1, "Request + cookie", "The app looks the ID up every time. That is the cost."]
+        - [0, 1, "Log out", ""]
+        - [1, 2, "Delete abc123", "Any stolen copy stops working at once.", defend]
+    - name: JWT
+      steps:
+        - [0, 1, "Log in", "The password is checked once."]
+        - [1, 0, "Signed token, valid 1 hour", "The user's details are inside the token, signed so they cannot be changed."]
+        - [0, 1, "Request + token", "The app checks the signature. No lookup, so it scales well."]
+        - [0, 1, "Log out", "The browser forgets its copy."]
+        - [0, 1, "Stolen copy still works", "Nothing on the server says the token is dead until it expires.", attack]
+        - [1, 1, "Short life + refresh token", "Expire tokens in minutes and keep the refresh token revocable.", defend]
+oidc:
+  title: OpenID Connect sign-in with PKCE
+  lanes: [Browser, App, Identity provider]
+  views:
+    - name: Sign-in
+      steps:
+        - [0, 1, "Click “Sign in”", ""]
+        - [1, 0, "Redirect + state, nonce, challenge", "The app keeps a secret verifier and sends only its hash, the challenge."]
+        - [0, 2, "Log in and agree", "The password goes to the provider. The app never sees it."]
+        - [2, 0, "Redirect back + code", "The code is short-lived and useless on its own."]
+        - [0, 1, "Code + state", "The app checks that state matches, which stops login CSRF."]
+        - [1, 2, "Code + verifier", "Sent directly between servers. The provider hashes the verifier and compares."]
+        - [2, 1, "ID token + access token", "The ID token says who logged in. The access token is for calling APIs."]
+        - [1, 0, "Session cookie", "The app checks the ID token's signature, issuer, audience and nonce first."]
+    - name: Stolen code
+      steps:
+        - [2, 0, "Redirect back + code", "The code leaks, for example through a log or a harmful app.", attack]
+        - [0, 2, "Attacker redeems the code", "They have the code but not the verifier.", attack]
+        - [2, 0, "Rejected", "The hash does not match the challenge from the start of the flow.", defend]
+kerberos:
+  title: Kerberos tickets
+  lanes: [Client, KDC, File server]
+  views:
+    - name: Normal
+      steps:
+        - [0, 1, "AS-REQ", "A timestamp encrypted with a key made from the user's password. The password itself is not sent."]
+        - [1, 0, "TGT", "Encrypted with the krbtgt key, so only the KDC can open it."]
+        - [0, 1, "TGS-REQ: TGT + file server", "The client asks for a ticket to one service."]
+        - [1, 0, "Service ticket", "Encrypted with that service account's key."]
+        - [0, 2, "AP-REQ: service ticket", "The server opens it with its own key. It does not need to ask the KDC."]
+    - name: Kerberoasting
+      steps:
+        - [0, 1, "TGS-REQ for a service", "Any domain user may ask for a ticket to any service.", attack]
+        - [1, 0, "Service ticket", "Part of it is encrypted with the service account's password hash."]
+        - [0, 0, "Crack it offline", "A weak service password falls without a single failed login.", attack]
+        - [1, 1, "Long random passwords", "Managed service accounts make cracking hopeless.", defend]
+    - name: Golden ticket
+      steps:
+        - [0, 0, "Forge a TGT", "The attacker already stole the krbtgt key, so they can write any name and any groups.", attack]
+        - [0, 1, "TGS-REQ: forged TGT", "The KDC can open it, so it believes it.", attack]
+        - [1, 0, "Service ticket for anything", "Full control of the domain.", attack]
+        - [1, 1, "Reset krbtgt twice", "The KDC also accepts the previous key, so one reset is not enough.", defend]
+    - name: Silver ticket
+      steps:
+        - [0, 0, "Forge a service ticket", "This needs only one service account's key.", attack]
+        - [0, 2, "AP-REQ: forged ticket", "The server accepts it. The KDC is never contacted, so its logs show nothing.", attack]
+webauthn:
+  title: The same phishing attack against a code and a key
+  lanes: [User, Fake site, Real site]
+  views:
+    - name: One-time code
+      steps:
+        - [0, 1, "Password + 6-digit code", "The page looks right and the user types both.", attack]
+        - [1, 2, "Password + code, relayed", "The code is still valid, and nothing in it says which site it was typed into.", attack]
+        - [2, 1, "Session cookie", "The attacker is logged in.", attack]
+    - name: Security key
+      steps:
+        - [1, 2, "Start a login", "The attacker relays again.", attack]
+        - [2, 1, "Challenge", "A random value to sign."]
+        - [1, 0, "Challenge, relayed", "The fake page asks the browser for a signature.", attack]
+        - [0, 0, "No key for this domain", "The browser ties the request to the domain it is really on. The key was made for the real one, so there is nothing to sign with.", defend]
+        - [0, 1, "Nothing to steal", "The user cannot give it away even if they are completely fooled.", defend]
+
+# Malware
+dga:
+  title: A domain generation algorithm against a takedown
+  nodes:
+    - [bot, 0, 0, Infected host, attack]
+    - [algo, 1, 0, Date + seed]
+    - [dead, 2, 0, "kq3xv.test"]
+    - [live, 2, 1, "w8zpt.test", attack]
+    - [c2, 1, 1, Attacker's server, attack]
+    - [def, 0, 1, Defender, defend]
+  views:
+    - name: Finding the server
+      steps:
+        - ["bot>algo", "Generate today's names", "The bot and its owner run the same algorithm, so both get the same list.", attack]
+        - ["algo>dead", "Try a name", "Most are not registered and return NXDOMAIN."]
+        - ["algo>live", "Try the next", "The owner registered just one for today.", attack]
+        - ["live>c2", "Connected", "Block this domain and tomorrow there is another.", attack]
+    - name: Defence
+      steps:
+        - ["def>bot", "Notice the failed lookups", "One host asking for hundreds of random names that do not exist stands out.", defend]
+        - ["def>algo", "Reverse the algorithm", "With the sample in hand, defenders can work out future names.", defend]
+        - ["algo>live live>def", "Register them first", "Bots now report to a sinkhole, which also shows who is infected.", defend]
+hollowing:
+  title: Process hollowing
+  lanes: [Loader, Trusted process, Defender]
+  views:
+    - name: Steps
+      steps:
+        - [0, 1, "Start it suspended", "The loader launches a normal program, such as svchost.exe, frozen before its first instruction.", attack]
+        - [0, 1, "Unmap the real code", "The program's own image is removed from memory.", attack]
+        - [0, 1, "Write the payload", "Harmful code goes in its place.", attack]
+        - [0, 1, "Point the thread at it, resume", "The process list still shows a trusted name and path.", attack]
+        - [2, 1, "Compare memory with disk", "The code in memory does not match the file it claims to be.", defend]
+        - [2, 0, "Check the parent", "svchost.exe started by a Word document is wrong whatever it contains.", defend]
+shells:
+  title: Bind shell and reverse shell
+  lanes: [Attacker, Firewall, Victim]
+  views:
+    - name: Bind shell
+      steps:
+        - [2, 2, "Listen on port 4444", "The payload opens a port on the victim.", attack]
+        - [0, 1, "Connect to 4444", "The attacker has to come in from outside.", attack]
+        - [1, 0, "Dropped", "Incoming connections are what firewalls block best.", defend]
+    - name: Reverse shell
+      steps:
+        - [0, 0, "Listen on port 443", "The attacker waits on a port that looks like web traffic.", attack]
+        - [2, 1, "Connect out to 443", "The victim makes the call.", attack]
+        - [1, 0, "Allowed", "Many networks barely filter outgoing traffic.", attack]
+        - [0, 2, "Commands", "They travel back down the open connection.", attack]
+    - name: Egress filtering
+      steps:
+        - [2, 1, "Connect out to 443", "Same payload.", attack]
+        - [1, 1, "Destination not allowed", "Servers rarely need to reach the open internet. Allow only what they do need.", defend]
+        - [1, 2, "Dropped and logged", "The blocked attempt is itself a strong alert.", defend]
+
+# Detection
+dfd:
+  title: Threats on a data flow diagram
+  nodes:
+    - [browser, 0, 0, Browser]
+    - [app, 1, 0, Web app]
+    - [db, 2, 0, Database]
+    - [admin, 0, 1, Admin panel]
+    - [pay, 2, 1, Payment provider]
+  zones:
+    - [Your network, 1, 0, 2, 1]
+  views:
+    - name: Walk the boundaries
+      steps:
+        - ["browser app db admin pay", "Draw the parts", "Processes, data stores and outside parties. Dashed lines mark where trust changes."]
+        - ["browser>app", "Internet to app", "Spoofing: is this the real user? Tampering: is the input safe? Denial of service: what if there is too much of it?", attack]
+        - ["app>db", "App to database", "Tampering through SQL injection. Information disclosure if the account can read every table.", attack]
+        - ["admin>app", "Admin to app", "Elevation of privilege if the check is missing on one route. Repudiation if actions are not logged.", attack]
+        - ["app>pay", "App to payment provider", "Spoofing in the other direction: is the callback really from them? Check its signature.", attack]
+        - ["app", "Choose what to fix", "Rank by likelihood and impact, then write down the risk that remains.", defend]
+pipeline:
+  title: From raw events to someone's phone
+  nodes:
+    - [src, 0, 0, Hosts + network]
+    - [siem, 1, 0, SIEM]
+    - [rules, 2, 0, Detection rules]
+    - [triage, 2, 1, Triage + enrich]
+    - [human, 1, 1, On-call analyst]
+    - [tune, 0, 1, Tuning, defend]
+  views:
+    - name: Pipeline
+      steps:
+        - ["src>siem", "Collect", "Logs are shipped off the host quickly, so an attacker cannot erase them. Fields are given common names."]
+        - ["siem>rules", "Detect", "Rules and baselines turn events into signals. Most are not worth waking anyone for."]
+        - ["rules>triage", "Triage", "Automation adds context: who owns the host, have we seen this before, does anything else match?"]
+        - ["triage>human", "Alert", "Only what needs a person, with enough detail to act on."]
+        - ["human>tune", "Feed back", "Each false alarm improves a rule. Skip this and analysts stop reading alerts.", defend]
+        - ["tune>src", "Adjust what is collected", "Collect more where it helps and less where it is only noise.", defend]

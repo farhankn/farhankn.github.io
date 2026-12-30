@@ -1,0 +1,3 @@
+{% assign fields = "platform,os,difficulty,program,severity,weakness,bounty,status" | split: "," %}
+{% capture facts %}{% for field in fields %}{% if page[field] %}<div><dt>{{ field | replace: "program", "programme" | replace: "os", "OS" | capitalize | replace: "Os", "OS" }}</dt><dd>{{ page[field] | escape }}</dd></div>{% endif %}{% endfor %}{% endcapture %}
+{% if facts contains "<dt>" %}<dl class="writeup-facts">{{ facts }}</dl>{% endif %}
