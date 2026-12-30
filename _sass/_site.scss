@@ -167,3 +167,91 @@ div.highlighter-rouge { position: relative; }
 
 .footer { margin: 3rem 0 0; padding: 1.5rem 0; font-size: .9rem; color: $muted; a { margin-right: 1rem; } }
 @media (max-width: 991px) { .home-heading { padding: 1.5rem 0; } }
+
+// Interview prep
+$attack: #9b1c1c;
+$defend: #17568c;
+$sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+.btn-success { background: $forest; border-color: $forest; &:hover, &:focus { background: $green; border-color: $green; color: #fff; text-decoration: none; } }
+.topic-count { flex: none; }
+.entry-list > li > .progress-line { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; font-size: .9rem; color: $muted; }
+.progress-bar-3 { display: flex; flex: 1 1 12rem; max-width: 24rem; height: 8px; background: $line; border-radius: 4px; overflow: hidden;
+  .is-done { background: $forest; } .is-revise { background: #4fae86; } .is-learn { background: #c9a227; } }
+.study { margin-top: 3rem; }
+.checklist { max-width: 44rem; li { margin-bottom: .4rem; } }
+.notes-bar { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: end; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid $line;
+  .filter-buttons { flex: none; }
+  label { flex: 1 1 9rem; margin: 0; font-size: .9rem; color: $muted; }
+  .form-control { margin-top: .25rem; }
+  p { flex: 1 0 100%; margin: 0; color: $muted; } }
+.notes-side { max-height: calc(100vh - 110px); overflow-y: auto; }
+.notes-side li[data-state=done] a::after { content: " ✓"; }
+.notes-side li[data-state=revise] a::after, .notes-side li[data-state=learn] a::after { content: " •"; color: #a07d00; }
+.qa { padding-bottom: 1.5rem; margin-bottom: 2.25rem; border-bottom: 1px solid $line; }
+.qa > h2, .qa > h3 { margin-top: 0; &:focus { outline: 0; } }
+.qa-part:focus { outline: 0; }
+.qa-headline { font-size: 1.15rem; }
+.qa-trap { border-left: 4px solid $plum; background: #f7f3f8; padding: 1rem 1.25rem; margin-bottom: 1.5rem; > :last-child { margin-bottom: 0; } }
+.qa-state, .reveal { font-family: $sans; }
+.reveal { display: block; margin-bottom: 1.25rem; font-size: 1rem; }
+.notes table, .drill table { display: block; overflow-x: auto; font: .95rem/1.5 $sans; margin-bottom: 1.5rem; th, td { padding: .5rem .75rem; border-bottom: 1px solid $line; vertical-align: top; } }
+.drill-setup { margin-bottom: 2rem; fieldset { margin-bottom: 1.5rem; } legend { font-size: 1.1rem; font-weight: 700; } label { display: block; margin-bottom: .4rem; } input { margin-right: .4rem; } }
+.drill { scroll-margin-top: 10px; margin-bottom: 2rem; .qa { border: 0; margin-bottom: 0; } .qa > h2, .qa > h3 { font-size: 1.6rem; } h2:focus { outline: 0; } }
+.drill-rate { font-weight: 700; margin-bottom: .5rem; }
+
+// Diagrams and demos
+.dg { margin: 0 0 2rem; padding: 1.1rem 1.25rem 1.25rem; border: 1px solid $line; border-radius: 6px; font: 1rem/1.5 $sans; color: $ink;
+  figcaption { font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; }
+  h4 { font-size: 1rem; font-weight: 700; margin: 1rem 0 .4rem; }
+  p { margin-bottom: .75rem; }
+  pre { margin-bottom: .5rem; padding: .75rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code { background: none; }
+  mark { background: #f3cf7a; color: $ink; padding: 0 .15em; }
+  code { overflow-wrap: anywhere; }
+}
+.dg-intro, .lab-note { color: $muted; }
+.dg-views { margin-bottom: 1rem; }
+.dg-canvas svg { display: block; user-select: none; }
+.dg-canvas [data-i] { cursor: pointer; }
+.dg-note { min-height: 5.6rem; margin: 1rem 0 .5rem !important; padding-left: .9rem; border-left: 4px solid $green;
+  &.attack { border-color: $attack; } &.defend { border-color: $defend; }
+  strong, span { display: block; } .dg-where { font-size: .875rem; color: $muted; } }
+.dg-controls button:disabled { color: #71807a; background: #f3f5f4; }
+.dg-controls .dg-next { background: $forest; border-color: $forest; color: #fff; min-width: 7rem; }
+.dg-text { margin-top: .75rem; font-size: .95rem; summary { color: $green; } p { font-weight: 700; margin: .75rem 0 .25rem; } }
+.dg-actor { fill: $forest; }
+.dg-actor-name { fill: #fff; font-weight: 600; }
+.dg-lane { stroke: #b9c7c1; stroke-dasharray: 3 5; }
+.dg-backing { fill: #fff; }
+.dg-line { stroke: currentColor; stroke-width: 2; fill: none; }
+.dg-head, .dg-packet { fill: currentColor; }
+.dg-step { color: $green; text { fill: currentColor; } rect:not(.dg-backing) { fill: #fff; stroke: currentColor; stroke-width: 1.5; }
+  &.attack { color: $attack; .dg-line { stroke-dasharray: 7 4; } }
+  &.defend { color: $defend; }
+  &.now { text { font-weight: 600; } .dg-line { stroke-width: 3; } }
+  &.past { color: $muted; }
+  &.next { color: #b9c7c1; text { fill: #7d8b85; } } }
+.dg-node { rect { fill: #fff; stroke: #8fa199; stroke-width: 1.5; } text { fill: $ink; font-weight: 600; }
+  &.attack rect { stroke: $attack; stroke-dasharray: 6 4; } &.defend rect { stroke: $defend; }
+  &.now { rect { fill: $green; stroke: $green; } text { fill: #fff; } }
+  &.now.tone-attack rect { fill: $attack; stroke: $attack; }
+  &.now.tone-defend rect { fill: $defend; stroke: $defend; } }
+.dg-zone { fill: #f2f7f5; stroke: $muted; stroke-dasharray: 5 4; }
+.dg-zone-name { fill: $muted; }
+.explorer { details { border-top: 1px solid $line; } summary { padding: .6rem 0; cursor: pointer; } summary span { color: $muted; margin-left: .4rem; }
+  dl { margin: 0 0 .75rem 1.1rem; } }
+.explorer dl, .lab-facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; dt { font-weight: 600; } dd { margin: 0; min-width: 0; } }
+.lab-facts { margin: 0 0 .75rem; p { margin: .15rem 0 .5rem; color: $muted; } }
+.lab-field { display: block; margin-bottom: .75rem; font-weight: 600; .form-control { margin-top: .25rem; max-width: 30rem; } input[type=range] { display: block; width: 100%; max-width: 30rem; accent-color: $green; } }
+.lab-checks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: .5rem; .lab-field { font-weight: 400; } }
+.lab-out { margin-top: 1rem; }
+.lab-verdict { font-weight: 700; font-size: 1.1rem; &.attack { color: $attack; } &.defend { color: $defend; } }
+.lab .filter-buttons { margin-bottom: 1rem; button { font-family: $mono; } }
+.lab-stack { max-width: 30rem; margin-bottom: 1rem; border: 1px solid #8fa199; }
+.lab-cell { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; & + & { border-top: 1px solid #8fa199; } > span:not(.lab-fill) { position: relative; } .lab-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #cfe9dd; } &.attack .lab-fill { background: #f3cccc; } }
+.lab > .more { margin-bottom: 1rem; }
+.lab-pictures { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; div { flex: 1 1 140px; max-width: 200px; } canvas { display: block; width: 100%; border: 1px solid $line; image-rendering: pixelated; } span { font-size: .95rem; } }
+.lab-keys { columns: 2; margin-top: .5rem; .now { font-weight: 700; color: $green; } }
+@media (max-width: 575px) { .dg { margin-left: -4px; margin-right: -4px; padding: 1rem .75rem; } .explorer dl, .lab-facts { grid-template-columns: 1fr; gap: .1rem; dd { margin-bottom: .5rem; } } .lab-keys { columns: 1; } .explorer summary span { display: block; margin-left: 1.1rem; } }
+@media (max-width: 991px) { .notes-side { max-height: none; } }
+@media print { .notes-bar, .qa-state, .dg-controls, .notes-side { display: none; } }

@@ -11,6 +11,7 @@ Source for <https://farhankn.github.io>: web security tutorials, writeups, a web
 | Tutorial | Copy `_templates/tutorial.md` to `_posts/YYYY-MM-DD-name.md` |
 | Blog post | Any post with `categories: blog` |
 | Website | Add a line to `_data/links.yml` |
+| Interview question | Add a heading to a file in `_interview` |
 | Learning path step | Edit `_data/learning_path.yml` |
 
 GitHub Pages rebuilds the site when you push. A post dated in the future stays hidden until a build after that date.
@@ -24,6 +25,18 @@ Front matter worth knowing:
 - `published: false` hides a post.
 
 If a post contains `{{` or `{%` (template injection payloads, for example), wrap that part in `{% raw %}` and `{% endraw %}`, or Jekyll will try to run it.
+
+## Interview prep
+
+`/interview/` is built from the Markdown files in `_interview`, one for each topic. Under each question, start a paragraph with `**Headline:**`, `**Depth:**` and `**Follow-up trap:**`. The page uses those words to hide and reveal the answer. `level` in the front matter is the heading level of the questions (2 or 3).
+
+Progress is stored in the reader's browser under the question's heading, so rewording a heading resets that question.
+
+| To add | Do this |
+|--------|---------|
+| Step-by-step diagram | Describe it in `_data/diagrams.yml`, then put `{% include diagram.html id="name" %}` in the notes |
+| List that opens row by row | `_data/explorers.yml` and `{% include explorer.html id="name" %}` |
+| Demo | `_data/labs.yml`, a function in `assets/js/interview-labs.js`, and `{% include lab.html id="name" %}` |
 
 ## Disclosed reports
 

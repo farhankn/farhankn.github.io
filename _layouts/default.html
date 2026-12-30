@@ -25,7 +25,7 @@
             <ul class="navbar-nav ml-auto">
                 {% for section in site.data.sections %}
                 {% assign current = false %}
-                {% if page.url == section.url or page.categories contains section.category %}{% assign current = true %}{% endif %}
+                {% if page.url contains section.url or page.categories contains section.category or page.collection == section.category %}{% assign current = true %}{% endif %}
                 <li class="nav-item{% if current %} active{% endif %}"><a class="nav-link" href="{{ section.url | relative_url }}"{% if page.url == section.url %} aria-current="page"{% endif %}>{{ section.title }}</a></li>
                 {% endfor %}
                 <li class="nav-item{% if page.url == '/about/' %} active{% endif %}"><a class="nav-link" href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>

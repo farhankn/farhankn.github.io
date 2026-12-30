@@ -39,11 +39,19 @@ markdown: kramdown
 sass:
   style: compressed
 
+collections:
+  interview:
+    output: true
+    permalink: /interview/:name/
+
 defaults:
   - scope: { path: "", type: posts }
     values:
       layout: post
       toc: true
+  - scope: { path: "", type: interview }
+    values:
+      layout: interview
   - scope: { path: test.html }
     values:
       sitemap: false

@@ -12,6 +12,10 @@
   title: Reports
   url: /reports/
   text: Thousands of disclosed bug bounty reports to search, filter and sort.
+- category: interview
+  title: Interview prep
+  url: /interview/
+  text: Security engineering questions with full answers, diagrams, demos and a drill mode.
 - category: links
   title: Links
   url: /links/

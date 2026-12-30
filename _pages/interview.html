@@ -1,0 +1,49 @@
+---
+layout: page
+title: Interview prep
+description: Security engineering interview questions with full answers, step-by-step diagrams, small demos and a drill mode.
+lead: Security engineering questions, answered the way you would say them out loud. Step through the diagrams, try the demos, then drill until each answer comes easily.
+permalink: /interview/
+---
+{% assign topics = site.interview | sort: "order" %}
+<p><a class="btn btn-success" href="{{ '/interview/drill/' | relative_url }}">Start a drill</a></p>
+<ul class="entry-list topic-list">
+{% for t in topics %}
+{% assign tag = "<h" | append: t.level | append: " " %}
+{% assign parts = t.content | split: tag %}
+{% assign n = parts.size | minus: 1 %}
+<li{% unless t.quick %} data-topic="{{ t.slug }}" data-total="{{ n }}"{% endunless %}>
+    <div><h2><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h2><p>{{ t.lead }}</p></div>
+    <p class="topic-count">{{ n }} {% if t.quick %}short answers{% else %}questions{% endif %}</p>
+</li>
+{% endfor %}
+</ul>
+<p data-reset hidden>Progress is saved only in this browser. <button type="button" class="text-button">Reset my progress</button></p>
+
+<section class="study">
+<div class="section-title"><h2><span>How to use these notes</span></h2></div>
+<ol class="path">
+    <li><h3>Start with the hardest topic</h3><p>Open each session on the one you least want to look at.</p></li>
+    <li><h3>Guess before you look</h3><p>Choose “Hide the answers”, say your answer out loud, then reveal the headline, the depth and the follow-up trap one at a time.</p></li>
+    <li><h3>Sort what you find</h3><p>Mark each question To learn, Revising or Done. If you cannot explain it out loud, it goes back to To learn.</p></li>
+    <li><h3>Come back later</h3><p>The drill brings questions back after 1 day, 3 days or a week, depending on how you marked them.</p></li>
+</ol>
+</section>
+
+<section class="study">
+<div class="section-title"><h2><span>In the interview</span></h2></div>
+<ol class="checklist">
+    <li>Repeat the question back.</li>
+    <li>State your assumptions.</li>
+    <li>Give the one-line headline first.</li>
+    <li>Start at the low level, then build up.</li>
+    <li>Name the trade-off.</li>
+    <li>Say every thought out loud. You are scored on what you say, not on what you know silently.</li>
+    <li>Stuck? “I don’t know exactly, but if I had to derive it…”, then reason from the basics.</li>
+</ol>
+</section>
+
+<div class="credit">
+    <p>The topic list and study method come from <a href="https://github.com/gracenolan/Notes">Grace Nolan’s interview study notes for security engineering</a>. The answers here were drafted with AI help, so check anything you plan to rely on.</p>
+</div>
+<script defer src="{{ '/assets/js/interview.js' | relative_url }}"></script>
