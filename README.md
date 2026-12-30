@@ -1,6 +1,6 @@
 # farhankn.github.io
 
-Source for <https://farhankn.github.io>: web security tutorials, writeups, a website directory and a blog. Built with Jekyll and the [Mediumish](https://github.com/wowthemesnet/mediumish-theme-jekyll) theme, and hosted on GitHub Pages.
+Source for <https://farhankn.github.io>: web security tutorials, writeups, a gallery of bookmarks and a blog. Built with Jekyll and the [Mediumish](https://github.com/wowthemesnet/mediumish-theme-jekyll) theme, and hosted on GitHub Pages.
 
 ## Add content
 
@@ -10,7 +10,6 @@ Source for <https://farhankn.github.io>: web security tutorials, writeups, a web
 | Bug bounty report | Copy `_templates/bug-bounty-report.md` to `_posts/YYYY-MM-DD-name.md` |
 | Tutorial | Copy `_templates/tutorial.md` to `_posts/YYYY-MM-DD-name.md` |
 | Blog post | Any post with `categories: blog` |
-| Website | Add a line to `_data/links.yml` |
 | Bookmark in the gallery | Add a line to `_data/bookmarks.yml` |
 | Interview question | Add a heading to a file in `_interview` |
 | Job, skill or certificate on the About page | Edit `_data/profile.yml` |

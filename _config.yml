@@ -1,9 +1,9 @@
 # Site
 title: Mohammed Farhan
-tagline: Web security tutorials, writeups and links
+tagline: Web security tutorials, writeups and bookmarks
 description: >-
   Learn web security: tutorials, Hack The Box and bug bounty writeups,
-  and a searchable directory of security websites.
+  and a gallery of interactive learning sites.
 url: https://farhankn.github.io
 baseurl: ""
 lang: en
