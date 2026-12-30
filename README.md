@@ -12,6 +12,7 @@ Source for <https://farhankn.github.io>: web security tutorials, writeups, a web
 | Blog post | Any post with `categories: blog` |
 | Website | Add a line to `_data/links.yml` |
 | Interview question | Add a heading to a file in `_interview` |
+| Job, skill or certificate on the About page | Edit `_data/profile.yml` |
 | Learning path step | Edit `_data/learning_path.yml` |
 
 GitHub Pages rebuilds the site when you push. A post dated in the future stays hidden until a build after that date.

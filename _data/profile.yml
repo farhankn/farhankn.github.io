@@ -1,0 +1,139 @@
+# Everything on the About page. Each point under a role has the areas it shows,
+# which is how picking a skill finds the work behind it. "from" and "to" are years
+# with a fraction, for the timeline. Leave "to" out for a current role.
+name: Mohammed Farhan
+headline: Security engineer at Amazon in Dublin
+about:
+  - >-
+    I am a security engineer at Amazon in Dublin. I threat model and review cloud applications,
+    test them, and build the tools that let a small security team cover thousands of AWS accounts.
+    Lately that includes controls for GenAI applications, such as prompt injection defences and model authorisation.
+  - >-
+    I have worked in security for more than nine years, across AWS, Azure and GCP. In that time I have
+    threat modelled over 200 applications and penetration tested over 400 systems. Before Amazon I was at Citrix,
+    where I fuzzed network appliances, and at Synopsys and Tata Consultancy Services, where I tested applications for clients.
+  - >-
+    Outside my main job I test with Cobalt Core and the Synack Red Team, and look for bugs of my own.
+    This site is where I keep what I learn.
+
+areas:
+  - id: product
+    title: Product security
+    skills: [Secure design reviews, Threat modelling (STRIDE), Architecture assessments, OWASP Top 10, API security, Zero trust, Data protection]
+  - id: cloud
+    title: Cloud and containers
+    skills: ["AWS (IAM, VPC, ECS, EKS, Lambda, CloudFormation)", Azure, GCP, Kubernetes, Docker, Terraform, Network segmentation]
+  - id: identity
+    title: Identity and access
+    skills: [OAuth 2.0, OpenID Connect, JWT, IAM policy evaluation, RBAC, Identity federation, Single sign-on]
+  - id: automation
+    title: Security engineering
+    skills: [Python, Bash, Go, DevSecOps, GitHub Actions, Jenkins, "SAST, DAST and SCA", Secrets scanning]
+  - id: testing
+    title: Penetration testing
+    skills: [Burp Suite Pro, Nmap, Metasploit, Frida, AFL, Scapy]
+  - id: ai
+    title: GenAI security
+    skills: [Prompt injection defences, Model authorisation, Sensitive data protection, PII detection]
+  - id: people
+    title: Teaching and governance
+    skills: [Secure coding workshops, Mentoring, Runbooks and reference architectures, NIST 800-53, CIS Benchmarks, MITRE ATT&CK, ISO 27001]
+
+roles:
+  - org: Amazon
+    id: amazon
+    from: 2022.08
+    title: Security Engineer II
+    when: Feb 2022 to now
+    where: Dublin, Ireland
+    points:
+      - { areas: [product], text: "Lead secure design reviews and STRIDE threat models for cloud applications across five business domains, and work with engineering teams until the findings are fixed." }
+      - { areas: [cloud, automation], text: "Designed, built and ran a Python platform that scans 30+ AWS services with 160+ checks for misconfigurations, exposed secrets and insecure IAM policies. Teams beyond my own organisation use it." }
+      - { areas: [automation], text: "Cut static analysis triage from 8 hours to 15 minutes a review, and weekly manual reporting from 6 hours to 5 minutes." }
+      - { areas: [ai, product], text: "Designed security controls for production GenAI applications: prompt injection defences, sensitive data protection, model authorisation and zero trust access." }
+      - { areas: [identity, cloud], text: "Designed IAM policies, permission boundaries and account-level controls that enforce least privilege across large multi-account AWS environments." }
+      - { areas: [people], text: "Write threat model templates, runbooks and architecture guidance, run secure coding workshops, and mentor engineers." }
+  - org: Cobalt
+    id: cobalt
+    from: 2022.0
+    title: Core Pentester
+    when: Jan 2022 to now
+    where: Alongside my main job
+    points:
+      - { areas: [testing], text: "Penetration tests as part of the Cobalt Core community." }
+  - org: Synack Red Team
+    id: synack
+    from: 2021.0
+    title: Security Researcher
+    when: Jan 2021 to now
+    where: Alongside my main job
+    points:
+      - { areas: [testing], text: "Vulnerability research on Synack's private programmes." }
+  - org: Citrix
+    id: citrix
+    from: 2021.0
+    to: 2022.08
+    title: Security Engineer
+    when: Jan 2021 to Feb 2022
+    where: Bengaluru, India
+    points:
+      - { areas: [product], text: "Led design reviews and threat modelling before launch, and helped cut triaged critical and high vulnerabilities by 70% quarter over quarter." }
+      - { areas: [testing], text: "Built protocol fuzzers with Scapy, AFL and AddressSanitizer to find memory safety bugs in network appliance firmware." }
+      - { areas: [cloud, automation], text: "Set secure cloud configurations and pipeline rules, and brought new applications into the secure development lifecycle." }
+  - org: Synopsys
+    id: synopsys
+    from: 2019.0
+    to: 2021.0
+    title: Security Consultant
+    when: Jan 2019 to Jan 2021
+    where: Bengaluru, India
+    points:
+      - { areas: [testing], text: "Penetration tests and secure code reviews of web, mobile, API, network and thick client applications for finance and logistics companies." }
+      - { areas: [product, cloud], text: "Threat models, architecture reviews and security assessments of AWS and Azure infrastructure." }
+  - org: Tata Consultancy Services
+    id: tcs
+    from: 2017.5
+    to: 2018.95
+    title: Security Analyst
+    when: Jul 2017 to Dec 2018
+    where: Chennai and Bhubaneswar, India
+    points:
+      - { areas: [testing], text: "Vulnerability assessments and penetration tests of web, mobile and API applications for enterprise clients." }
+      - { areas: [people], text: "Vendor risk assessments, static and dynamic testing checklists used by several teams, and training sessions." }
+
+certifications:
+  - { short: OSWE, name: Offensive Security Web Expert, by: OffSec }
+  - { short: OSCP+, name: Offensive Security Certified Professional, by: OffSec }
+  - { short: GPEN, name: GIAC Penetration Tester, by: GIAC }
+  - { short: GCPN, name: GIAC Cloud Penetration Tester, by: GIAC }
+  - { short: Azure, name: Azure Security Engineer Associate, by: Microsoft }
+  - { short: AWS, name: AWS Certified Cloud Practitioner, by: Amazon }
+
+research:
+  - { title: CVE-2020-28137, url: "https://nvd.nist.gov/vuln/detail/CVE-2020-28137", text: Found and disclosed in the Genexis Platinum 4410 router. }
+  - { title: CVE-2021-3380, url: "https://nvd.nist.gov/vuln/detail/CVE-2021-3380", text: Found and disclosed in ICRM. }
+  - { title: Apple, text: Listed in Apple's web server security acknowledgements for responsible disclosure. }
+  - { title: Hack The Box, text: Top 20 in the Global Cyber Skills Benchmark 2026. }
+  - { title: GIAC Advisory Board, text: Member. }
+  - { title: Bug bounty platforms, text: "Active on Synack Red Team, Cobalt Core, HackerOne and Bugcrowd." }
+
+projects:
+  - { title: Pentest reporting dashboard, text: A Django dashboard that pulls data out of penetration test reports and shows vulnerabilities and risk. }
+  - { title: Vulnerable IoT device, text: "A deliberately vulnerable device built with RFID and a Raspberry Pi, used to work out a way of testing IoT security." }
+  - { title: False positive analysis, text: "Machine learning on triage notes from automated scanners, to spot false positives sooner." }
+  - { title: Media bias monitoring, text: "A Django application that compares print and broadcast coverage using KNN classification." }
+
+education:
+  - { title: "MSc, Cybersecurity", place: "Munster Technological University, Ireland", when: 2024 to 2026 }
+  - { title: "BTech, Computer Science and Engineering", place: "Federal Institute of Science and Technology, India", when: 2013 to 2017 }
+
+community:
+  - Highest individual scorer in the Synopsys Techfair capture the flag
+  - Finalist at TCS HackQuest 2017 and the Smart India Hackathon
+  - Winner at FOSSHACK
+  - Member of null and OWASP Bengaluru
+  - Volunteer at Yet Another Cybersecurity (YAS), Kerala
+
+quote:
+  text: "Sharing knowledge is the most fundamental act of friendship. Because it is a way you can give something without losing something."
+  by: Richard Stallman
