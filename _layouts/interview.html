@@ -5,29 +5,39 @@ layout: default
 {% assign here = page.order | minus: 1 %}
 {% assign back = here | minus: 1 %}
 {% assign next = topics[page.order] %}
-<div class="row">
-    <article class="col-lg-8">
-        <header class="mainheading">
-            <h1 class="posttitle">{{ page.title }}</h1>
-            <p class="lead">{{ page.lead }}</p>
-            <p class="post-facts"><a href="{{ '/interview/' | relative_url }}">All topics</a>{% unless page.quick %}<a href="{{ '/interview/drill/' | relative_url }}?topic={{ page.slug }}">Drill this topic</a>{% endunless %}</p>
-        </header>
-        <div class="notes-bar" data-notes-bar hidden>
-            <div class="filter-buttons" role="group" aria-label="Mode">
-                <button type="button" data-mode="read">Read</button>
-                <button type="button" data-mode="recall">Hide the answers</button>
+<header class="mainheading prep-heading">
+    <p class="post-facts"><a href="{{ '/interview/' | relative_url }}">All topics</a>{% unless page.quick %}<a href="{{ '/interview/drill/' | relative_url }}?topic={{ page.slug }}">Drill this topic</a>{% endunless %}</p>
+    <h1 class="posttitle">{{ page.title }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+</header>
+<div class="prep">
+    <aside class="prep-side">
+        <details open data-list>
+            <summary data-summary>Questions</summary>
+            <div class="prep-tools" data-tools hidden>
+                {% unless page.quick %}<div class="prep-progress" data-progress></div>{% endunless %}
+                <input class="form-control" type="search" data-find placeholder="Find a question" aria-label="Find a question">
+                {% unless page.quick %}<select class="form-control" data-show aria-label="Show"><option value="">All questions</option><option value="new">Not marked yet</option><option value="learn">To learn</option><option value="revise">Revising</option><option value="done">Done</option></select>{% endunless %}
+                <p role="status" data-count></p>
             </div>
-            <label>Find <input class="form-control" type="search" data-find></label>
-            {% unless page.quick %}<label>Show <select class="form-control" data-show><option value="">All questions</option><option value="learn">To learn</option><option value="revise">Revising</option><option value="done">Done</option></select></label>{% endunless %}
-            <p role="status" data-count></p>
+            {% include toc.html html=content %}
+        </details>
+    </aside>
+    <article>
+        <div class="notes-bar" data-notes-bar hidden>
+            <div class="filter-buttons" role="group" aria-label="View">
+                <button type="button" data-view="one">One at a time</button>
+                <button type="button" data-view="all">Whole page</button>
+            </div>
+            <label><input type="checkbox" data-recall> Hide the answers</label>
         </div>
         <div class="article-post notes" data-notes="{{ page.slug }}" data-level="{{ page.level }}"{% if page.quick %} data-quick{% endif %}>{{ content }}</div>
-        <nav class="post-nav" aria-label="More topics">
-            {% if here > 0 %}<a href="{{ topics[back].url | relative_url }}"><small>Previous</small>{{ topics[back].title }}</a>{% endif %}
-            {% if next %}<a class="next" href="{{ next.url | relative_url }}"><small>Next</small>{{ next.title }}</a>{% endif %}
-        </nav>
+        <nav class="post-nav" data-pager aria-label="Questions" hidden></nav>
     </article>
-    <aside class="col-lg-3 offset-lg-1"><div class="post-side notes-side">{% include toc.html html=content %}</div></aside>
 </div>
+<nav class="post-nav prep-topics" aria-label="More topics">
+    {% if here > 0 %}<a href="{{ topics[back].url | relative_url }}"><small>Previous topic</small>{{ topics[back].title }}</a>{% endif %}
+    {% if next %}<a class="next" href="{{ next.url | relative_url }}"><small>Next topic</small>{{ next.title }}</a>{% endif %}
+</nav>
 <script defer src="{{ '/assets/js/interview.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/interview-labs.js' | relative_url }}"></script>

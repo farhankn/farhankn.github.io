@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var KEY = "interview-progress";
+  var VIEW = "interview-view", LAST = "interview-last";
   var DAY = 864e5;
   var STATES = { learn: ["To learn", 1], revise: ["Revising", 3], done: ["Done", 7] }; // label, days until due
   var PARTS = [["headline", "headline"], ["depth", "depth"], ["trap", "follow-up trap"]];
@@ -32,6 +33,14 @@
     return !s || Date.now() - progress[id].t >= STATES[s][1] * DAY;
   }
 
+  // Turns the bold word that opens a part, such as "Headline:", into a label.
+  function label(node) {
+    var word = node.firstElementChild, rest = word.nextSibling;
+    word.className = "qa-label";
+    word.textContent = word.textContent.replace(/:\s*$/, "");
+    if (rest && rest.nodeType === 3) rest.textContent = rest.textContent.replace(/^\s*[:—–]?\s*/, "");
+  }
+
   // Splits rendered notes into one section per question, each with its parts.
   function structure(root, slug, level) {
     var out = [];
@@ -46,6 +55,7 @@
         var lead = node.tagName === "P" && node.firstElementChild && node.firstElementChild.tagName === "STRONG" &&
           node.firstChild === node.firstElementChild ? node.textContent : "";
         var kind = /^Headline/.test(lead) ? "headline" : /^Follow-up/.test(lead) ? "trap" : now === "trap" ? "trap" : "depth";
+        if (/^(Headline|Depth|Follow-up)/.test(lead)) label(node);
         if (kind !== now) {
           parts[kind] = parts[kind] || el("div", { class: "qa-part qa-" + kind });
           section.append(parts[kind]);
@@ -99,76 +109,184 @@
 
   // ---- Topic page
   function topicPage(root) {
-    var slug = root.dataset.notes, quick = "quick" in root.dataset;
-    var questions = structure(root, slug, +root.dataset.level);
-    var bar = document.querySelector("[data-notes-bar]");
-    var find = bar.querySelector("[data-find]"), show = bar.querySelector("[data-show]"), count = bar.querySelector("[data-count]");
-    var modes = bar.querySelectorAll("[data-mode]");
-    var undo = [], mode = "read";
-    bar.hidden = false;
+    var slug = root.dataset.notes, quick = "quick" in root.dataset, level = +root.dataset.level;
+    var questions = structure(root, slug, level);
+    var $ = function (name) { return document.querySelector("[data-" + name + "]"); };
+    var list = $("list"), summary = $("summary"), find = $("find"), show = $("show"), count = $("count"), pager = $("pager"), recall = $("recall"), done = $("progress");
+    var views = document.querySelectorAll("[data-view]"), topic = document.querySelector("h1").textContent;
+    var wide = matchMedia("(min-width: 992px)");
+    var undo = [], view = quick ? "all" : "one", current;
+    try { if (!quick && localStorage.getItem(VIEW) === "all") view = "all"; } catch (e) { /* default */ }
 
-    questions.forEach(function (q) {
-      q.text = q.section.textContent.toLowerCase();
-      q.link = document.querySelector('.notes-side a[href="#' + q.heading.id + '"]');
-      if (!quick) q.section.append(stateButtons(q.id, refresh));
+    // A group heading with text of its own, such as a cheat sheet, is a page too.
+    var pages = [], groups = [], node = root.firstElementChild;
+    while (node) {
+      var after = node.nextElementSibling;
+      if (node.classList.contains("qa")) {
+        var q = questions.find(function (x) { return x.section === node; });
+        pages.push(q);
+      } else if (/^H[1-6]$/.test(node.tagName) && +node.tagName[1] < level && after && !after.classList.contains("qa") && !/^H[1-6]$/.test(after.tagName)) {
+        var section = el("section", { class: "qa qa-note" });
+        root.insertBefore(section, node);
+        section.append(node);
+        while (after && !after.classList.contains("qa") && !/^H[1-6]$/.test(after.tagName)) { var n = after.nextElementSibling; section.append(after); after = n; }
+        pages.push({ heading: node, section: section, note: true });
+      } else groups.push(node);
+      node = after;
+    }
+    pages.forEach(function (p) {
+      p.text = p.section.textContent.toLowerCase();
+      p.title = p.heading.textContent;
+      p.link = document.querySelector('.toc a[href="#' + p.heading.id + '"]');
+      p.heading.tabIndex = -1;
+      if (p.note && p.link) p.link.parentNode.classList.add("toc-note");
+      if (!p.note && !quick) p.section.append(el("p", { class: "qa-ask", text: "How well do you know this?" }), stateButtons(p.id, refresh));
     });
+    document.querySelectorAll(".toc li").forEach(function (li) {
+      if (pages.some(function (p) { return p.link && p.link.parentNode === li; })) return;
+      li.className = "toc-group";
+      li.replaceChildren(el("span", { text: li.textContent }));
+    });
+
     function refresh() {
-      var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), visible = 0, done = 0;
-      questions.forEach(function (q) {
-        var s = quick ? "" : stateOf(q.id);
-        var on = (!show || !show.value || show.value === s) && words.every(function (w) { return q.text.includes(w); });
-        q.section.hidden = !on;
-        visible += on;
-        done += s === "done";
-        if (q.link) {
-          q.link.parentNode.hidden = !on;
-          q.link.parentNode.dataset.state = s;
-          q.link.title = s ? STATES[s][0] : "";
+      var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), tally = { learn: 0, revise: 0, done: 0 }, visible = 0;
+      pages.forEach(function (p) {
+        var s = p.note || quick ? "" : stateOf(p.id), want = show ? show.value : "";
+        p.on = (!want || (!p.note && want === (s || "new"))) && words.every(function (w) { return p.text.includes(w); });
+        if (!p.note) { visible += p.on; if (s) tally[s]++; }
+        p.section.hidden = view === "one" ? p !== current : !p.on;
+        if (p.link) {
+          p.link.parentNode.hidden = !p.on;
+          p.link.parentNode.dataset.state = s;
+          p.link.title = s ? STATES[s][0] : "";
+          if (view === "one" && p === current) p.link.setAttribute("aria-current", "true"); else p.link.removeAttribute("aria-current");
         }
       });
-      count.textContent = visible < questions.length ? visible + " of " + questions.length + " questions"
-        : questions.length + (quick ? " short answers" : " questions, " + done + " done");
+      var filtered = words.length || (show && show.value);
+      groups.forEach(function (g) { g.hidden = view === "one" || !!filtered; });
+      document.querySelectorAll(".toc-group").forEach(function (li) {
+        var next = li.nextElementSibling;
+        while (next && next.hidden) next = next.nextElementSibling;
+        li.hidden = !next || next.className === "toc-group";
+      });
+      count.textContent = !filtered ? "" : visible ? visible + " of " + questions.length + " questions match" : "No questions match. Try fewer words or another status.";
+      if (done) done.replaceChildren(el("p", { text: tally.done + " of " + questions.length + " done" }), meter(tally, questions.length));
+      page();
     }
-    function setMode(next) {
-      mode = next;
+    // The links under a question. They skip anything the filters hide.
+    function page() {
+      pager.hidden = view === "all";
+      var at = pages.indexOf(current), number = questions.indexOf(current) + 1;
+      summary.textContent = view === "one" && number ? "Question " + number + " of " + questions.length : quick ? "Short answers" : "Questions";
+      if (view === "all") return;
+      var before = pages.slice(0, at).reverse().find(function (p) { return p.on; }), next = pages.slice(at + 1).find(function (p) { return p.on; });
+      pager.replaceChildren();
+      if (before) pager.append(el("a", { href: "#" + before.heading.id }, [el("small", { text: "Previous" }), before.title]));
+      if (next) pager.append(el("a", { href: "#" + next.heading.id, class: "next" }, [el("small", { text: "Next" }), next.title]));
+    }
+    function open(p, move) {
+      current = p;
+      refresh();
+      if (move && !wide.matches) list.open = false;
+      if (p.link && wide.matches && view === "one") { // keep the open question in sight in the list
+        var box = p.link.closest(".prep-side"), a = p.link.getBoundingClientRect(), b = box.getBoundingClientRect();
+        if (a.top < b.top || a.bottom > b.bottom) box.scrollTop += a.top - b.top - b.height / 2;
+      }
+      if (view === "one" && !p.note) {
+        try { localStorage.setItem(LAST, JSON.stringify({ url: location.pathname + "#" + p.heading.id, title: topic + ", " + p.title })); } catch (e) { /* private mode */ }
+      }
+      if (!move) return;
+      p.heading.focus({ preventScroll: true });
+      p.section.scrollIntoView();
+    }
+    function fromHash(move) {
+      var id = "";
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* not one of ours */ }
+      var target = id && document.getElementById(id);
+      var p = target && pages.find(function (x) { return x.section.contains(target); });
+      if (p) open(p, true); else if (!move) open(pages.find(function (x) { return !x.note; }));
+    }
+    function setView(next) {
+      view = next;
+      views.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === view); });
+      root.classList.toggle("one", view === "one");
+      refresh();
+    }
+    views.forEach(function (b) {
+      b.addEventListener("click", function () {
+        setView(b.dataset.view);
+        if (current !== pages[0]) current.section.scrollIntoView(); // keep your place
+        if (!quick) try { localStorage.setItem(VIEW, view); } catch (e) { /* private mode */ }
+      });
+    });
+    recall.addEventListener("change", function () {
       undo.forEach(function (f) { f(); });
-      undo = mode === "recall" ? questions.map(function (q) { return conceal(q); }) : [];
-      questions.forEach(function (q) { var g = q.section.querySelector(".qa-state"); if (g) q.section.append(g); });
-      modes.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === mode); });
-      drawAll(root);
-    }
-    modes.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
+      undo = recall.checked ? questions.map(function (q) { return conceal(q); }) : [];
+      questions.forEach(function (q) { q.section.querySelectorAll(".qa-ask, .qa-state").forEach(function (g) { q.section.append(g); }); });
+    });
     find.addEventListener("input", refresh);
+    find.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      var word = find.value.trim().toLowerCase(), hits = pages.filter(function (p) { return p.on; });
+      var first = hits.find(function (p) { return p.title.toLowerCase().includes(word); }) || hits[0];
+      if (!first) return;
+      if (location.hash === "#" + first.heading.id) open(first, true); else location.hash = first.heading.id;
+    });
     if (show) show.addEventListener("change", refresh);
-    setMode("read");
-    refresh();
-    if (location.hash) { // drawing the diagrams moves the page, so go back to the linked question
-      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) target.scrollIntoView();
-    }
+    window.addEventListener("hashchange", function () { fromHash(true); });
+    // Choosing the question that is already open changes no hash, so handle it here.
+    list.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (a && a.hash === location.hash) { e.preventDefault(); fromHash(true); }
+    });
+    function fit() { list.open = wide.matches; }
+    wide.addEventListener("change", fit);
+    fit();
+    $("tools").hidden = $("notes-bar").hidden = false;
+    current = questions[0];
+    setView(view);
+    drawAll(root);
+    fromHash(false);
   }
 
   // ---- Topic list
+  function meter(tally, total) {
+    var bar = el("span", { class: "progress-bar-3", "aria-hidden": "true" });
+    ["done", "revise", "learn"].forEach(function (s) {
+      var part = el("i", { class: "is-" + s });
+      part.style.width = Math.min(100, tally[s] / total * 100) + "%";
+      bar.append(part);
+    });
+    return bar;
+  }
   function indexPage(rows) {
-    var reset = document.querySelector("[data-reset]");
+    var reset = document.querySelector("[data-reset]"), overall = document.querySelector("[data-overall]");
+    var resume = document.querySelector("[data-resume]"), last = null;
+    try { last = JSON.parse(localStorage.getItem(LAST)); } catch (e) { /* none */ }
+    // Only ever a page of these notes, whatever is in storage.
+    if (last && /^\/interview\/[\w-]+\/#/.test(last.url) && last.title) {
+      resume.href = last.url;
+      resume.textContent = "Carry on: " + last.title;
+      resume.hidden = false;
+    }
+    function words(t) {
+      return ["done", "revise", "learn"].filter(function (s) { return t[s]; }).map(function (s) { return t[s] + " " + STATES[s][0].toLowerCase(); }).join(", ");
+    }
     function draw() {
-      var any = false;
+      var any = false, sum = { learn: 0, revise: 0, done: 0 }, all = 0;
       rows.forEach(function (row) {
         var tally = { learn: 0, revise: 0, done: 0 }, total = +row.dataset.total;
         Object.keys(progress).forEach(function (id) {
           if (id.indexOf(row.dataset.topic + "#") === 0 && stateOf(id)) { tally[stateOf(id)]++; any = true; }
         });
+        all += total;
         var old = row.querySelector(".progress-line");
         if (old) old.remove();
         if (tally.learn + tally.revise + tally.done === 0) return;
-        var bar = el("span", { class: "progress-bar-3", "aria-hidden": "true" });
-        ["done", "revise", "learn"].forEach(function (s) {
-          var part = el("i", { class: "is-" + s });
-          part.style.width = Math.min(100, tally[s] / total * 100) + "%";
-          bar.append(part);
-        });
-        row.append(el("div", { class: "progress-line" }, [bar, el("span", { text: tally.done + " done, " + tally.revise + " revising, " + tally.learn + " to learn" })]));
+        Object.keys(sum).forEach(function (s) { sum[s] += tally[s]; });
+        row.append(el("div", { class: "progress-line" }, [meter(tally, total), el("span", { text: words(tally) })]));
       });
+      overall.replaceChildren(el("p", { text: sum.done + " of " + all + " questions done" }), meter(sum, all));
       reset.hidden = !any;
     }
     reset.querySelector("button").addEventListener("click", function () {
@@ -190,6 +308,16 @@
     var wanted = new URLSearchParams(location.search).get("topic");
     if (boxes.some(function (b) { return b.value === wanted; })) boxes.forEach(function (b) { b.checked = b.value === wanted; });
     form.hidden = false;
+    function due() {
+      boxes.forEach(function (b) {
+        var waiting = +b.dataset.total - Object.keys(progress).filter(function (id) { return id.indexOf(b.value + "#") === 0 && !isDue(id); }).length;
+        b.parentNode.querySelector("[data-due]").textContent = Math.max(0, waiting) + " of " + b.dataset.total + " due";
+      });
+    }
+    due();
+    form.querySelectorAll("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () { boxes.forEach(function (x) { x.checked = b.dataset.pick === "all"; }); });
+    });
 
     function load(box) {
       return fetch(box.dataset.url).then(function (r) {
@@ -198,7 +326,7 @@
       }).then(function (html) {
         var notes = new DOMParser().parseFromString(html, "text/html").querySelector("[data-notes]");
         return structure(notes, box.value, +notes.dataset.level).map(function (q) {
-          q.topic = box.parentNode.textContent.trim();
+          q.topic = box.dataset.title;
           q.url = box.dataset.url + "#" + q.heading.id;
           return q;
         });
@@ -234,7 +362,7 @@
         var title = el("h2", { text: total ? "Session finished" : "Session stopped", tabindex: "-1" });
         stage.replaceChildren(title,
           el("p", { text: total ? total + (total === 1 ? " question: " : " questions: ") + tally.done + " done, " + tally.revise + " revising, " + tally.learn + " to learn." : "No questions were marked." }),
-          el("button", { type: "button", class: "more", text: "Set up another drill", onclick: function () { stage.hidden = true; form.hidden = false; form.querySelector("input").focus(); } }));
+          el("button", { type: "button", class: "more", text: "Set up another drill", onclick: function () { stage.hidden = true; form.hidden = false; due(); form.querySelector("input").focus(); } }));
         title.focus();
       }
       function card() {
@@ -245,7 +373,9 @@
         var ask = el("p", { class: "drill-rate", text: "How did that go?" });
         ask.hidden = rate.hidden = true;
         q.section.classList.add("article-post");
-        stage.replaceChildren(
+        var line = el("span", { class: "progress-bar-3", "aria-hidden": "true" }, [el("i", { class: "is-done" })]);
+        line.firstChild.style.width = at / deck.length * 100 + "%";
+        stage.replaceChildren(line,
           el("p", { class: "post-facts" }, [el("span", { text: "Question " + (at + 1) + " of " + deck.length }), el("span", { text: q.topic }), link,
             el("button", { type: "button", class: "text-button", text: "Skip", onclick: function () { at++; card(); } }),
             el("button", { type: "button", class: "text-button", text: "Stop", onclick: finish })]),
