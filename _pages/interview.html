@@ -6,20 +6,25 @@ lead: Security engineering questions, answered the way you would say them out lo
 permalink: /interview/
 ---
 {% assign topics = site.interview | sort: "order" %}
-<p><a class="btn btn-success" href="{{ '/interview/drill/' | relative_url }}">Start a drill</a></p>
-<ul class="entry-list topic-list">
+<div class="prep-start">
+    <div class="prep-overall" data-overall></div>
+    <p><a class="btn btn-success" href="{{ '/interview/drill/' | relative_url }}">Start a drill</a> <a data-resume hidden></a></p>
+</div>
+<ul class="prep-grid">
 {% for t in topics %}
 {% assign tag = "<h" | append: t.level | append: " " %}
 {% assign parts = t.content | split: tag %}
 {% assign n = parts.size | minus: 1 %}
 <li{% unless t.quick %} data-topic="{{ t.slug }}" data-total="{{ n }}"{% endunless %}>
-    <div><h2><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h2><p>{{ t.lead }}</p></div>
+    <h2><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h2>
+    <p>{{ t.lead }}</p>
     <p class="topic-count">{{ n }} {% if t.quick %}short answers{% else %}questions{% endif %}</p>
 </li>
 {% endfor %}
 </ul>
 <p data-reset hidden>Progress is saved only in this browser. <button type="button" class="text-button">Reset my progress</button></p>
 
+<div class="prep-advice">
 <section class="study">
 <div class="section-title"><h2><span>How to use these notes</span></h2></div>
 <ol class="path">
@@ -42,6 +47,8 @@ permalink: /interview/
     <li>Stuck? “I don’t know exactly, but if I had to derive it…”, then reason from the basics.</li>
 </ol>
 </section>
+
+</div>
 
 <div class="credit">
     <p>The topic list and study method come from <a href="https://github.com/gracenolan/Notes">Grace Nolan’s interview study notes for security engineering</a>. The answers here were drafted with AI help, so check anything you plan to rely on.</p>

@@ -9,8 +9,12 @@ permalink: /interview/drill/
 <form class="drill-setup" data-drill hidden>
     <fieldset>
         <legend>Topics</legend>
+        <p><button type="button" class="text-button" data-pick="all">Choose all</button> <button type="button" class="text-button" data-pick="none">Clear all</button></p>
+        <div class="drill-topics">
         {% assign topics = site.interview | sort: "order" %}
-        {% for t in topics %}{% unless t.quick %}<label><input type="checkbox" name="topic" value="{{ t.slug }}" data-url="{{ t.url | relative_url }}" checked> {{ t.title }}</label>{% endunless %}{% endfor %}
+        {% for t in topics %}{% unless t.quick %}{% assign tag = "<h" | append: t.level | append: " " %}{% assign parts = t.content | split: tag %}<label><input type="checkbox" name="topic" value="{{ t.slug }}" data-url="{{ t.url | relative_url }}" data-title="{{ t.title }}" data-total="{{ parts.size | minus: 1 }}" checked> <span>{{ t.title }}<small data-due>{{ parts.size | minus: 1 }} questions</small></span></label>
+        {% endunless %}{% endfor %}
+        </div>
     </fieldset>
     <fieldset>
         <legend>Questions</legend>

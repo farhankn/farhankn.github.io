@@ -29,7 +29,7 @@ If a post contains `{{` or `{%` (template injection payloads, for example), wrap
 
 ## Interview prep
 
-`/interview/` is built from the Markdown files in `_interview`, one for each topic. Under each question, start a paragraph with `**Headline:**`, `**Depth:**` and `**Follow-up trap:**`. The page uses those words to hide and reveal the answer. `level` in the front matter is the heading level of the questions (2 or 3).
+`/interview/` is built from the Markdown files in `_interview`, one for each topic. Under each question, start a paragraph with `**Headline:**`, `**Depth:**` and `**Follow-up trap:**`. The page uses those words to label, hide and reveal the answer. A topic opens one question at a time, with the full list beside it; “Whole page” shows them all, and so does a browser without JavaScript. `level` in the front matter is the heading level of the questions (2 or 3).
 
 Progress is stored in the reader's browser under the question's heading, so rewording a heading resets that question.
 
