@@ -36,6 +36,12 @@ a:hover { color: $forest; text-decoration: underline; }
   .mediumnavigation .form-control { width: 100%; font-size: 1rem; }
 }
 
+@media (min-width: 992px) { .navbar-light .navbar-nav .nav-link { white-space: nowrap; } }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-light .navbar-nav .nav-link { padding-left: .4rem; padding-right: .4rem; }
+  .mediumnavigation .form-control { width: 130px; }
+}
+
 // Headings
 .site-content { margin-top: 0; }
 .mainheading { padding: 1.5rem 0; }
@@ -317,3 +323,19 @@ article.cv-row { margin-bottom: 0; padding: 1rem 15px; margin-left: -15px; margi
   .cv-time { a, .years { grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; } .years .minor { display: none; } }
 }
 @media (prefers-reduced-motion: reduce) { .cv-time .bar { transition: none; } }
+
+// Bookmarks gallery
+.gallery { list-style: none; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  li { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid $line; border-radius: 6px; &:hover { border-color: $green; } }
+  img, .shot { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-bottom: 1px solid $line; object-fit: cover; }
+  .shot { display: grid; place-content: center; padding: 1.5rem; text-align: center; font: 1.4rem/1.3 Righteous, sans-serif; color: #fff; background: $forest; }
+  .shot-security { background: $plum; }
+  .shot-algorithms-and-data-structures { background: $navy; }
+  .shot-systems-and-coding { background: #5a3510; }
+  li > div { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem; }
+  h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: .35rem; a { color: $ink; } a::after { content: ""; position: absolute; inset: 0; } }
+  p { margin: 0; color: $muted; }
+  .gallery-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding-top: .9rem; font-size: .875rem; }
+  .save { position: relative; z-index: 1; border: 1px solid $green; border-radius: 3px; background: #fff; color: $green; padding: .3rem .9rem;
+    &[aria-pressed=true] { background: $green; color: #fff; } }
+}

@@ -37,7 +37,7 @@
     document.querySelectorAll("[data-copy]").forEach(function (b) { b.hidden = true; });
   }
 
-  // Filterable lists (/writeups/ and /links/). The chosen group is kept in the
+  // Filterable lists (/writeups/, /links/ and /bookmarks/). The chosen group is kept in the
   // URL hash, so a filtered view can be linked to.
   document.querySelectorAll("[data-filter]").forEach(function (root) {
     var bar = root.querySelector(".filter-bar");
@@ -51,7 +51,7 @@
       var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       var inGroup = 0, visible = 0;
       items.forEach(function (item) {
-        var member = !group || item.dataset.item === group;
+        var member = !group || item.dataset.item.split(" ").includes(group);
         var text = item.textContent.toLowerCase();
         var show = member && words.every(function (w) { return text.includes(w); });
         item.hidden = !show;
@@ -81,6 +81,7 @@
     });
     input.addEventListener("input", apply);
     window.addEventListener("hashchange", fromHash);
+    root.addEventListener("refilter", apply);
     fromHash();
   });
 

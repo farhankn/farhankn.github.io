@@ -11,6 +11,7 @@ Source for <https://farhankn.github.io>: web security tutorials, writeups, a web
 | Tutorial | Copy `_templates/tutorial.md` to `_posts/YYYY-MM-DD-name.md` |
 | Blog post | Any post with `categories: blog` |
 | Website | Add a line to `_data/links.yml` |
+| Bookmark in the gallery | Add a line to `_data/bookmarks.yml` |
 | Interview question | Add a heading to a file in `_interview` |
 | Job, skill or certificate on the About page | Edit `_data/profile.yml` |
 | Learning path step | Edit `_data/learning_path.yml` |

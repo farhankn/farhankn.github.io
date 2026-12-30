@@ -20,6 +20,10 @@
   title: Links
   url: /links/
   text: A searchable directory of labs, references, tools and blogs.
+- category: bookmarks
+  title: Bookmarks
+  url: /bookmarks/
+  text: A gallery of interactive sites that show how networks, security and algorithms work.
 - category: blog
   title: Blog
   url: /blog/
