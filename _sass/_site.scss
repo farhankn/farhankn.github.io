@@ -124,14 +124,6 @@ section.recent-posts { margin-bottom: 1.5rem; }
 .severity-low { color: #17568c; }
 .more { border: 1px solid $green; border-radius: 3px; background: #fff; color: $green; padding: .5rem 1.25rem; }
 
-// Links
-.link-group {
-  h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
-  ul { list-style: none; padding: 0; display: grid; gap: 1.25rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
-  a { font-weight: 600; }
-  p { margin: 0; color: $muted; font-size: .95rem; }
-}
-
 // Posts
 .post-facts { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; color: $muted; }
 .writeup-facts { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding: 1rem 1.25rem; margin-bottom: 2rem; border-left: 4px solid $plum; background: #f7f3f8; }

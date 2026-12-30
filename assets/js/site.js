@@ -37,7 +37,7 @@
     document.querySelectorAll("[data-copy]").forEach(function (b) { b.hidden = true; });
   }
 
-  // Filterable lists (/writeups/, /links/ and /bookmarks/). The chosen group is kept in the
+  // Filterable lists (/writeups/ and /bookmarks/). The chosen group is kept in the
   // URL hash, so a filtered view can be linked to.
   document.querySelectorAll("[data-filter]").forEach(function (root) {
     var bar = root.querySelector(".filter-bar");
